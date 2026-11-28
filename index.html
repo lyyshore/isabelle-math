@@ -177,9 +177,9 @@ window.MathJax = {
     <h1>Isabelle 的 G9 数学练习册</h1>
     <p class="sub">根据 Moodle 上 <b>G09 Extended Mathematics 4</b> 和 <b>G09 Shuyuan Mathematics for Engineering 3</b> 两门课的本学期内容整理。每个知识点从基础到挑战分级；需要熟练掌握的计算点另有可无限刷新的随机练习。</p>
     <div class="stats">
-      <span><b>591</b>道分级题</span>
-      <span><b>16</b>类随机练习（每组 8 题，可无限换）</span>
-      <span><b>22</b>个知识点</span>
+      <span><b>942</b>道分级题</span>
+      <span><b>21</b>类随机练习（每组 8 题，可无限换）</span>
+      <span><b>37</b>个知识点</span>
     </div>
   </div>
 </header>
@@ -191,9 +191,8 @@ window.MathJax = {
       <h2>延伸数学</h2>
       <ul>
         <li><span class="st done">已考</span><span>Unit 1 Statistics：集中趋势、标准差、异常值、散点图与回归（9月14/15日 Criterion C/D）</span></li>
-        <li><span class="st now">进行中</span><span>Unit 2 Exploring Space：实数分类、科学记数法、指数法则、分数/负指数、指数方程、根式</span></li>
-        <li><span class="st now">新增</span><span>根式拓展（Dr Frost 9MAE.2）：含字母化简、单项/共轭有理化、指定形式、几何应用 → Part A+</span></li>
-        <li><span class="st next">待公布</span><span>后续单元 Moodle 上还没有内容</span></li>
+        <li><span class="st done">已考</span><span>Unit 2 Exploring Space + 根式拓展：指数、根式、指数方程（11月12/13日 Criterion A）</span></li>
+        <li><span class="st now">进行中</span><span>Unit 3 Trending Equations：多项式词汇、加减、展开、提公因式、长除法与综合除法、改变主语、一次方程与不等式、绝对值（12月11日 Criterion C）</span></li>
       </ul>
     </div>
     <div class="course">
@@ -201,12 +200,13 @@ window.MathJax = {
       <h2>工程数学</h2>
       <ul>
         <li><span class="st done">已学</span><span>Module 1 Prerequisite Math：三角函数与单位圆、弧度、恒等式；一次/二次函数与数据分析；极坐标、向量、基础矩阵</span></li>
-        <li><span class="st now">进行中</span><span>Module 2 Motion：位移/速度/加速度图像，一维 SUVAT，二维 SUVAT 与抛体运动，弹珠发射器项目（发射 2 m）</span></li>
+        <li><span class="st done">已学</span><span>Module 2 Motion：一维/二维 SUVAT、抛体运动、弹珠发射器（工程报告 12月18日截止）</span></li>
+        <li><span class="st now">进行中</span><span>Module 3 Energy：能量守恒与效率、动能/重力势能/弹性势能、功与功-能定理、摩擦；Rube Goldberg 弹珠机项目</span></li>
         <li><span class="st done">补充</span><span>二进制与十六进制（Rainy Day 课）</span></li>
       </ul>
     </div>
   </div>
-  <p class="alert"><b>10月21/22日：Criterion A – Algebra 测验</b>（Extended Math）。<span id="countdown"></span>建议先完成 Part A 的 Unit 2 全部内容，最后做“综合测验模拟”。</p>
+  <p class="alert"><b>12月11日：Criterion C 测评（Ext Math Unit 3）</b>。<span id="countdown"></span>Criterion C 考“数学表达”：术语用对、符号规范、步骤清楚。先做页面最上面的“当前单元 Unit 3”，最后做“单元综合”。MfE 工程报告 12月18日截止。</p>
 
   <div class="howto">
     <div>
@@ -223,24 +223,560 @@ window.MathJax = {
       <div class="legend"><span class="lv-chip">L1 基础</span><span class="lv-chip">L2 熟练</span><span class="lv-chip" style="background:var(--accent);color:var(--card)">L3 提高</span><span class="lv-chip" style="background:var(--amber);color:var(--card)">挑战</span></div>
     </div>
     <div>
-      <h3>测验前两周安排</h3>
-      <p><b>10/5–10/11</b> 实数分类、科学记数法、指数法则、零/负指数<br><b>10/12–10/18</b> 分数指数、指数方程、根式<br><b>10/19–10/20</b> 综合模拟 + 随机练习查漏<br>工程数学每周穿插 2 次 SUVAT / 抛体。</p>
+      <h3>12月11日前安排</h3>
+      <p><b>11/28–12/3</b> 多项式词汇、加减、展开、提公因式、改变主语<br><b>12/4–12/8</b> 长除法、综合除法、一次方程、不等式、绝对值<br><b>12/9–12/10</b> 单元综合 + 随机练习查漏<br>工程数学每周 2 次能量计算。</p>
     </div>
   </div>
 </div>
 
 <nav class="rail" aria-label="知识点导航">
   <div class="wrap">
+    <span class="grp">UNIT 3</span><a href="#u3-vocab">多项式词汇</a><a href="#u3-add">多项式加减</a><a href="#u3-expand">展开括号</a><a href="#u3-factor">提公因式</a><a href="#u3-subject">改变主语</a><a href="#u3-lineq">一次方程</a><a href="#u3-ineq">一次不等式</a><a href="#u3-abs">绝对值方程与不等式</a><a href="#u3-longdiv">多项式长除法</a><a href="#u3-synth">综合除法与因式定理</a><a href="#u3-mixed">单元综合（Criterion C 模拟）</a>
     <span class="grp">EXT MATH</span><a href="#a-numbers">实数分类</a><a href="#a-sci">科学记数法</a><a href="#a-laws">指数运算法则</a><a href="#a-neg">零指数与负指数</a><a href="#a-frac">分数指数</a><a href="#a-expeq">指数方程</a><a href="#a-surds">根式运算</a><a href="#a-mixed">综合测验模拟</a><a href="#a-stats1">集中趋势与离散程度</a><a href="#a-stats2">标准差与异常值</a><a href="#a-stats3">散点图与回归</a>
     <span class="grp">SURDS+</span><a href="#c-simplify">化简与合并根式（含字母）</a><a href="#c-mono">单项分母有理化（含字母）</a><a href="#c-conj">共轭有理化</a><a href="#c-forms">平方展开与指定形式</a><a href="#c-geom">几何中的根式</a>
-    <span class="grp">MfE</span><a href="#b-trig">三角函数</a><a href="#b-func">函数：一次与二次</a><a href="#b-vec">坐标与向量</a><a href="#b-suvat1">一维运动 SUVAT</a><a href="#b-suvat2">二维运动与抛体</a><a href="#b-binary">二进制与十六进制</a>
+    <span class="grp">MfE</span><a href="#b-trig">三角函数</a><a href="#b-func">函数：一次与二次</a><a href="#b-vec">坐标与向量</a><a href="#b-suvat1">一维运动 SUVAT</a><a href="#b-suvat2">二维运动与抛体</a><a href="#b-energy1">能量形式、转化与效率</a><a href="#b-energy2">动能与势能</a><a href="#b-work">功与功-能定理</a><a href="#b-conserve">机械能守恒</a><a href="#b-binary">二进制与十六进制</a>
     <a class="go" href="#drills">随机练习</a>
   </div>
 </nav>
 
 <main class="wrap">
+  <section class="part" id="part-u3">
+    <div class="part-head"><h2>当前单元 · Ext Math Unit 3</h2><p>Trending Equations：多项式、方程与不等式 · 12月11日 Criterion C</p></div>
+    
+<section class="topic" id="u3-vocab">
+  <header class="topic-head">
+    <p class="unit">Unit 3 · Trending Equations</p>
+    <h3>多项式词汇 <span class="en">Polynomial Vocabulary</span></h3>
+    <div class="meta"><span class="tag hot">Criterion C 重点</span><span class="cnt">30 题</span></div>
+  </header>
+  <div class="explain"><p class="key-label">讲解 Explanation</p><p>多项式由常数、变量、系数和指数组成。变量的指数只能是 0, 1, 2, 3… 这样的非负整数，所以变量不能出现在分母里、根号里或指数上。次数（degree）是最高次项的指数；系数（coefficient）是字母前面的数，要带上正负号；常数项（constant）是不含字母的那一项。按降幂排列就是标准形式（standard form）。Criterion C 考的就是这些数学语言，术语要用准。</p><p class="ex"><b>例</b>\(3x^{4}-7+x^{6}-2x\) 的标准形式是 \(x^{6}+3x^{4}-2x-7\)：4 项，次数 6，首项系数 1，\(x^{4}\) 的系数是 3，常数项 −7</p></div>
+  <div class="key"><p class="key-label">要点 Key ideas</p><ul><li>term 项 · coefficient 系数 · constant term 常数项 · degree 次数 · leading coefficient 首项系数</li><li>like terms 同类项：字母相同且指数相同</li><li>按项数：monomial 单项式、binomial 二项式、trinomial 三项式</li><li>按次数：constant 0 次、linear 1 次、quadratic 2 次、cubic 3 次、quartic 4 次、quintic 5 次</li><li>standard form：按 x 的指数从大到小排列</li></ul></div>
+  
+<div class="level lv1">
+  <div class="lv-head">
+    <span class="lv-chip">L1</span><span class="lv-name">基础</span>
+    <span class="lv-count">10 题</span>
+    <label class="done"><input type="checkbox" id="done-u3-vocab-0" data-key="u3-vocab-0"> 完成</label>
+  </div>
+  <p class="instr">Is it a polynomial? If not, explain why.</p>
+  <ol class="qs"><li>\(3x^{2}-5x+1\)</li><li>\(\dfrac{4}{x}+2\)</li><li>\(\sqrt x+3\)</li><li>\(7\)</li><li>\(x^{3}-\frac12x\)</li><li>\(2^{x}+1\)</li><li>\(-5y^{4}+y\)</li><li>\(x^{-2}+x\)</li><li>\(\sqrt2\,x+\pi\)</li><li>\(\dfrac{x+1}{3}\)</li></ol>
+  <details class="ans"><summary>答案</summary><ol class="qs"><li>是</li><li>不是：\(x\) 在分母（\(4x^{-1}\)）</li><li>不是：\(x^{\frac12}\) 的指数不是整数</li><li>是：常数多项式，次数 0</li><li>是：系数可以是分数</li><li>不是：变量在指数上</li><li>是</li><li>不是：负指数</li><li>是：系数可以是无理数</li><li>是：\(=\frac13x+\frac13\)，除以常数可以</li></ol></details>
+</div>
+<div class="level lv2">
+  <div class="lv-head">
+    <span class="lv-chip">L2</span><span class="lv-name">熟练</span>
+    <span class="lv-count">6 题</span>
+    <label class="done"><input type="checkbox" id="done-u3-vocab-1" data-key="u3-vocab-1"> 完成</label>
+  </div>
+  <p class="instr">Write in standard form. State the number of terms, the degree, the leading coefficient and the constant term.</p>
+  <ol class="qs wide"><li>\(5+3x^{2}-x\)</li><li>\(4x-2x^{3}+7x^{5}\)</li><li>\(-x^{4}+9\)</li><li>\(6-8y\)</li><li>\(x^{2}+3-x^{6}+2x\)</li><li>\(12\)</li></ol>
+  <details class="ans"><summary>答案</summary><ol class="qs wide"><li>\(3x^{2}-x+5\)；3 项，次数 2，首项系数 3，常数项 5</li><li>\(7x^{5}-2x^{3}+4x\)；3 项，次数 5，首项系数 7，常数项 0</li><li>\(-x^{4}+9\)；2 项，次数 4，首项系数 −1，常数项 9</li><li>\(-8y+6\)；2 项，次数 1，首项系数 −8，常数项 6</li><li>\(-x^{6}+x^{2}+2x+3\)；4 项，次数 6，首项系数 −1，常数项 3</li><li>1 项，次数 0，首项系数 12，常数项 12</li></ol></details>
+</div>
+<div class="level lv2">
+  <div class="lv-head">
+    <span class="lv-chip">L2</span><span class="lv-name">熟练</span>
+    <span class="lv-count">6 题</span>
+    <label class="done"><input type="checkbox" id="done-u3-vocab-2" data-key="u3-vocab-2"> 完成</label>
+  </div>
+  <p class="instr">Classify by degree and by number of terms.</p>
+  <ol class="qs"><li>\(3x+1\)</li><li>\(x^{2}-4x+4\)</li><li>\(5x^{3}\)</li><li>\(x^{4}-1\)</li><li>\(-2\)</li><li>\(x^{3}+x^{2}+x\)</li></ol>
+  <details class="ans"><summary>答案</summary><ol class="qs"><li>linear binomial 一次二项式</li><li>quadratic trinomial 二次三项式</li><li>cubic monomial 三次单项式</li><li>quartic binomial 四次二项式</li><li>constant monomial 常数单项式</li><li>cubic trinomial 三次三项式</li></ol></details>
+</div>
+<div class="level lv3">
+  <div class="lv-head">
+    <span class="lv-chip">L3</span><span class="lv-name">提高</span>
+    <span class="lv-count">5 题</span>
+    <label class="done"><input type="checkbox" id="done-u3-vocab-3" data-key="u3-vocab-3"> 完成</label>
+  </div>
+  <p class="instr">True or false? Give a reason or a counter-example.</p>
+  <ol class="qs wide"><li>The degree of the sum of two polynomials equals the sum of their degrees.</li><li>The difference of two polynomials is always a polynomial.</li><li>When two polynomials with \(n\) terms are added, the sum has at least \(n\) terms.</li><li>All mathematical relationships can be written as polynomials.</li><li>The degree of the product of two non-zero polynomials is the sum of their degrees.</li></ol>
+  <details class="ans"><summary>答案</summary><ol class="qs wide"><li>False：\((x^{2}+1)+x^{2}=2x^{2}+1\) 次数是 2，不是 4</li><li>True</li><li>False：\((x+1)+(-x+1)=2\) 只有 1 项</li><li>False：例如 \(y=2^{x}\)、\(y=\frac1x\)</li><li>True：\(x^{m}\cdot x^{n}=x^{m+n}\)</li></ol></details>
+</div>
+<div class="level lv4">
+  <div class="lv-head">
+    <span class="lv-chip">挑战</span><span class="lv-name">挑战</span>
+    <span class="lv-count">3 题</span>
+    <label class="done"><input type="checkbox" id="done-u3-vocab-4" data-key="u3-vocab-4"> 完成</label>
+  </div>
+  
+  <ol class="qs wide"><li>\(P(x)=(k-3)x^{3}+2x^{2}-5\) is a quadratic. Find \(k\).</li><li>Write a cubic trinomial with leading coefficient −2 and constant term 5.</li><li>State the degree of \((x^{2}+1)(x^{3}-x)\) without expanding.</li></ol>
+  <details class="ans"><summary>答案</summary><ol class="qs wide"><li>\(k=3\)（三次项系数必须为 0）</li><li>例如 \(-2x^{3}+x+5\)（答案不唯一）</li><li>\(2+3=5\)</li></ol></details>
+</div>
+</section>
+<section class="topic" id="u3-add">
+  <header class="topic-head">
+    <p class="unit">Unit 3 · Trending Equations</p>
+    <h3>多项式加减 <span class="en">Adding & Subtracting Polynomials</span></h3>
+    <div class="meta"><span class="tag hot">必练计算</span><span class="cnt">25 题</span></div>
+  </header>
+  <div class="explain"><p class="key-label">讲解 Explanation</p><p>只能合并同类项：字母相同、指数也相同的项。\(3x^{2}\) 和 \(3x\) 不是同类项，不能合并。减去一个括号时，括号里每一项都要变号，最常见的错误是只把第一项变号。</p><p class="ex"><b>例</b>\((3x^{2}-2x+5)-(x^{2}-4x-1)=3x^{2}-2x+5-x^{2}+4x+1=2x^{2}+2x+6\)</p></div>
+  <div class="key"><p class="key-label">要点 Key ideas</p><ul><li>合并同类项：系数相加，字母和指数不变</li><li>\(-(a-b+c)=-a+b-c\)：括号前是负号，每项都变号</li><li>“subtract A from B” 意思是 \(B-A\)</li><li>先去括号，再合并</li></ul></div>
+  
+<div class="level lv1">
+  <div class="lv-head">
+    <span class="lv-chip">L1</span><span class="lv-name">基础</span>
+    <span class="lv-count">10 题</span>
+    <label class="done"><input type="checkbox" id="done-u3-add-0" data-key="u3-add-0"> 完成</label>
+  </div>
+  <p class="instr">Simplify.</p>
+  <ol class="qs"><li>\(3x+5x-2x\)</li><li>\(4a^{2}+a-2a^{2}+3a\)</li><li>\(7y-3+2y+8\)</li><li>\(x^{2}+3x^{2}-x\)</li><li>\(5m-2n-3m+6n\)</li><li>\(2x^{3}+3x^{2}-x^{3}+x^{2}\)</li><li>\((2x+3)+(5x-7)\)</li><li>\((x^{2}+4x)+(3x^{2}-2x+1)\)</li><li>\(2ab+3a-ab+5a\)</li><li>\(6-2x+x^{2}-4+5x\)</li></ol>
+  <details class="ans"><summary>答案</summary><ol class="qs"><li>\(6x\)</li><li>\(2a^{2}+4a\)</li><li>\(9y+5\)</li><li>\(4x^{2}-x\)</li><li>\(2m+4n\)</li><li>\(x^{3}+4x^{2}\)</li><li>\(7x-4\)</li><li>\(4x^{2}+2x+1\)</li><li>\(ab+8a\)</li><li>\(x^{2}+3x+2\)</li></ol></details>
+</div>
+<div class="level lv2">
+  <div class="lv-head">
+    <span class="lv-chip">L2</span><span class="lv-name">熟练</span>
+    <span class="lv-count">8 题</span>
+    <label class="done"><input type="checkbox" id="done-u3-add-1" data-key="u3-add-1"> 完成</label>
+  </div>
+  <p class="instr">Simplify.</p>
+  <ol class="qs"><li>\((5x+2)-(3x-4)\)</li><li>\((4x^{2}-x+3)-(x^{2}+2x-5)\)</li><li>\((2a-3b)-(-a+b)\)</li><li>\((x^{3}+2x-1)-(x^{3}-x^{2}+4)\)</li><li>\(3(2x-1)-2(x+4)\)</li><li>\(4(x^{2}-2x)-(3x^{2}-5x+2)\)</li><li>\(-(2y^{2}-y)+3(y^{2}+2y-1)\)</li><li>\(5x(x-2)-3x(x+1)\)</li></ol>
+  <details class="ans"><summary>答案</summary><ol class="qs"><li>\(2x+6\)</li><li>\(3x^{2}-3x+8\)</li><li>\(3a-4b\)</li><li>\(x^{2}+2x-5\)</li><li>\(4x-11\)</li><li>\(x^{2}-3x-2\)</li><li>\(y^{2}+7y-3\)</li><li>\(2x^{2}-13x\)</li></ol></details>
+</div>
+<div class="level lv3">
+  <div class="lv-head">
+    <span class="lv-chip">L3</span><span class="lv-name">提高</span>
+    <span class="lv-count">5 题</span>
+    <label class="done"><input type="checkbox" id="done-u3-add-2" data-key="u3-add-2"> 完成</label>
+  </div>
+  
+  <ol class="qs wide"><li>Subtract \(2x^{2}-3x+1\) from \(5x^{2}+x-4\).</li><li>\(P=3x^{2}-2x+1\) and \(Q=x^{2}+4x-3\). Find \(2P-3Q\).</li><li>A triangle has sides \((2x+3)\), \((x^{2}-1)\) and \((4x-5)\). Find its perimeter.</li><li>A rectangle has perimeter \(6x^{2}+4x-2\). One side is \(x^{2}+3x\). Find the other side.</li><li>What must be added to \(3x^{2}-5x+2\) to give \(x^{2}+x-4\)?</li></ol>
+  <details class="ans"><summary>答案</summary><ol class="qs wide"><li>\((5x^{2}+x-4)-(2x^{2}-3x+1)=3x^{2}+4x-5\)</li><li>\(3x^{2}-16x+11\)</li><li>\(x^{2}+6x-3\)</li><li>半周长 \(3x^{2}+2x-1\)，另一边 \(2x^{2}-x-1\)</li><li>\(-2x^{2}+6x-6\)</li></ol></details>
+</div>
+<div class="level lv4">
+  <div class="lv-head">
+    <span class="lv-chip">挑战</span><span class="lv-name">挑战</span>
+    <span class="lv-count">2 题</span>
+    <label class="done"><input type="checkbox" id="done-u3-add-3" data-key="u3-add-3"> 完成</label>
+  </div>
+  
+  <ol class="qs wide"><li>\((ax^{2}+3x-5)+(2x^{2}+bx+c)=7x^{2}-x+1\). Find \(a\), \(b\), \(c\).</li><li>Show that \((n+1)^{2}-(n-1)^{2}\) is always a multiple of 4.</li></ol>
+  <details class="ans"><summary>答案</summary><ol class="qs wide"><li>\(a=5\)，\(b=-4\)，\(c=6\)</li><li>展开得 \(4n\)</li></ol></details>
+</div>
+</section>
+<section class="topic" id="u3-expand">
+  <header class="topic-head">
+    <p class="unit">Unit 3 · Trending Equations</p>
+    <h3>展开括号 <span class="en">Expanding Brackets</span></h3>
+    <div class="meta"><span class="tag hot">必练计算</span><span class="cnt">31 题</span><a class="to-drill" href="#drills">随机练习 →</a></div>
+  </header>
+  <div class="explain"><p class="key-label">讲解 Explanation</p><p>分配律：\(a(b+c)=ab+ac\)。两个括号相乘时，第一个括号的每一项都要乘第二个括号的每一项，FOIL（First、Outer、Inner、Last）和面积模型（把长方形分成小块，每块面积相加）都是这个意思。三个括号相乘：先乘其中两个，再乘第三个。最后合并同类项。</p><p class="ex"><b>例</b>\((2x+5)(x+2)=2x^{2}+4x+5x+10=2x^{2}+9x+10\)</p></div>
+  <div class="key"><p class="key-label">要点 Key ideas</p><ul><li>\((a+b)(c+d)=ac+ad+bc+bd\)</li><li>\((a+b)^{2}=a^{2}+2ab+b^{2}\)，\((a-b)^{2}=a^{2}-2ab+b^{2}\)</li><li>\((a+b)(a-b)=a^{2}-b^{2}\)</li><li>项数检查：2 项 × 3 项 = 6 个乘积（合并前）</li><li>三个括号：先乘两个，再乘第三个</li></ul></div>
+  
+<div class="level lv1">
+  <div class="lv-head">
+    <span class="lv-chip">L1</span><span class="lv-name">基础</span>
+    <span class="lv-count">10 题</span>
+    <label class="done"><input type="checkbox" id="done-u3-expand-0" data-key="u3-expand-0"> 完成</label>
+  </div>
+  <p class="instr">Expand and simplify.</p>
+  <ol class="qs"><li>\(3(x+4)\)</li><li>\(-2(5-y)\)</li><li>\(x(x-7)\)</li><li>\(4a(2a+3b)\)</li><li>\((x+3)(x+5)\)</li><li>\((x-2)(x+6)\)</li><li>\((x-4)(x-1)\)</li><li>\((x+7)(x-7)\)</li><li>\((x+5)^{2}\)</li><li>\((y-3)^{2}\)</li></ol>
+  <details class="ans"><summary>答案</summary><ol class="qs"><li>\(3x+12\)</li><li>\(2y-10\)</li><li>\(x^{2}-7x\)</li><li>\(8a^{2}+12ab\)</li><li>\(x^{2}+8x+15\)</li><li>\(x^{2}+4x-12\)</li><li>\(x^{2}-5x+4\)</li><li>\(x^{2}-49\)</li><li>\(x^{2}+10x+25\)</li><li>\(y^{2}-6y+9\)</li></ol></details>
+</div>
+<div class="level lv2">
+  <div class="lv-head">
+    <span class="lv-chip">L2</span><span class="lv-name">熟练</span>
+    <span class="lv-count">10 题</span>
+    <label class="done"><input type="checkbox" id="done-u3-expand-1" data-key="u3-expand-1"> 完成</label>
+  </div>
+  <p class="instr">Expand and simplify.</p>
+  <ol class="qs"><li>\((2x+5)(x+2)\)</li><li>\((3x-1)(2x+4)\)</li><li>\((4x+3)(4x-3)\)</li><li>\((2x-5)^{2}\)</li><li>\((5-2x)(3+x)\)</li><li>\((x+2)(x^{2}+3x-1)\)</li><li>\((2x-1)(x^{2}-4x+3)\)</li><li>\((a+2b)(3a-b)\)</li><li>\(3(x+2)(x-4)\)</li><li>\((x^{2}+1)(x^{2}-1)\)</li></ol>
+  <details class="ans"><summary>答案</summary><ol class="qs"><li>\(2x^{2}+9x+10\)</li><li>\(6x^{2}+10x-4\)</li><li>\(16x^{2}-9\)</li><li>\(4x^{2}-20x+25\)</li><li>\(-2x^{2}-x+15\)</li><li>\(x^{3}+5x^{2}+5x-2\)</li><li>\(2x^{3}-9x^{2}+10x-3\)</li><li>\(3a^{2}+5ab-2b^{2}\)</li><li>\(3x^{2}-6x-24\)</li><li>\(x^{4}-1\)</li></ol></details>
+</div>
+<div class="level lv3">
+  <div class="lv-head">
+    <span class="lv-chip">L3</span><span class="lv-name">提高</span>
+    <span class="lv-count">8 题</span>
+    <label class="done"><input type="checkbox" id="done-u3-expand-2" data-key="u3-expand-2"> 完成</label>
+  </div>
+  <p class="instr">Expand and simplify.</p>
+  <ol class="qs"><li>\((x+1)(x+2)(x+3)\)</li><li>\((x-1)(x+2)(x-3)\)</li><li>\((2x+1)(x-3)(x+4)\)</li><li>\((x+2)^{3}\)</li><li>\((2x-1)^{3}\)</li><li>\((x+3)^{2}-(x-3)^{2}\)</li><li>\((x^{2}+2x-1)(x^{2}-x+3)\)</li><li>A box measures \((x+1)\) by \((x+2)\) by \((2x-1)\). Find its volume.</li></ol>
+  <details class="ans"><summary>答案</summary><ol class="qs"><li>\(x^{3}+6x^{2}+11x+6\)</li><li>\(x^{3}-2x^{2}-5x+6\)</li><li>\(2x^{3}+3x^{2}-23x-12\)</li><li>\(x^{3}+6x^{2}+12x+8\)</li><li>\(8x^{3}-12x^{2}+6x-1\)</li><li>\(12x\)</li><li>\(x^{4}+x^{3}+7x-3\)</li><li>\(2x^{3}+5x^{2}+x-2\)</li></ol></details>
+</div>
+<div class="level lv4">
+  <div class="lv-head">
+    <span class="lv-chip">挑战</span><span class="lv-name">挑战</span>
+    <span class="lv-count">3 题</span>
+    <label class="done"><input type="checkbox" id="done-u3-expand-3" data-key="u3-expand-3"> 完成</label>
+  </div>
+  
+  <ol class="qs wide"><li>Expand \((x+1)(x+2)(x+3)(x+4)\).</li><li>Find the coefficient of \(x^{2}\) in \((2x-3)^{3}\).</li><li>\((x+a)(x+3)=x^{2}+7x+b\). Find \(a\) and \(b\).</li></ol>
+  <details class="ans"><summary>答案</summary><ol class="qs wide"><li>先配对：\((x^{2}+5x+4)(x^{2}+5x+6)=x^{4}+10x^{3}+35x^{2}+50x+24\)</li><li>\(-36\)（\(8x^{3}-36x^{2}+54x-27\)）</li><li>\(a=4\)，\(b=12\)</li></ol></details>
+</div>
+</section>
+<section class="topic" id="u3-factor">
+  <header class="topic-head">
+    <p class="unit">Unit 3 · Trending Equations</p>
+    <h3>提公因式 <span class="en">Factorising by HCF</span></h3>
+    <div class="meta"><span class="tag hot">必练计算</span><span class="cnt">27 题</span></div>
+  </header>
+  <div class="explain"><p class="key-label">讲解 Explanation</p><p>因式分解是展开的反方向。先找所有项的最大公因式（HCF）：数字取最大公约数，字母取每一项都有的、指数最低的那个，提到括号外面，括号里放每项除以 HCF 剩下的部分。最后把答案展开检验，应该回到原式。四项式可以两两分组，各自提公因式后再提一次公共括号。</p><p class="ex"><b>例</b>\(12x^{3}y-18x^{2}y^{2}=6x^{2}y(2x-3y)\)</p></div>
+  <div class="key"><p class="key-label">要点 Key ideas</p><ul><li>HCF：数字的最大公约数 × 每个字母的最低次幂</li><li>括号里不能再有公因式，否则没分解完全（fully）</li><li>首项为负时可以提出负号：\(-3x-12=-3(x+4)\)</li><li>分组：\(xy+3x+2y+6=x(y+3)+2(y+3)=(x+2)(y+3)\)</li></ul></div>
+  
+<div class="level lv1">
+  <div class="lv-head">
+    <span class="lv-chip">L1</span><span class="lv-name">基础</span>
+    <span class="lv-count">10 题</span>
+    <label class="done"><input type="checkbox" id="done-u3-factor-0" data-key="u3-factor-0"> 完成</label>
+  </div>
+  <p class="instr">Factorise fully.</p>
+  <ol class="qs"><li>\(6x+9\)</li><li>\(10a-15\)</li><li>\(x^{2}+7x\)</li><li>\(4y^{2}-12y\)</li><li>\(14m+21n\)</li><li>\(8x^{3}+2x\)</li><li>\(ab+ac\)</li><li>\(5p^{2}q-10pq\)</li><li>\(-3x-12\)</li><li>\(9x^{2}-3x\)</li></ol>
+  <details class="ans"><summary>答案</summary><ol class="qs"><li>\(3(2x+3)\)</li><li>\(5(2a-3)\)</li><li>\(x(x+7)\)</li><li>\(4y(y-3)\)</li><li>\(7(2m+3n)\)</li><li>\(2x(4x^{2}+1)\)</li><li>\(a(b+c)\)</li><li>\(5pq(p-2)\)</li><li>\(-3(x+4)\)</li><li>\(3x(3x-1)\)</li></ol></details>
+</div>
+<div class="level lv2">
+  <div class="lv-head">
+    <span class="lv-chip">L2</span><span class="lv-name">熟练</span>
+    <span class="lv-count">8 题</span>
+    <label class="done"><input type="checkbox" id="done-u3-factor-1" data-key="u3-factor-1"> 完成</label>
+  </div>
+  <p class="instr">Factorise fully.</p>
+  <ol class="qs"><li>\(15a^{3}b^{2}+25a^{2}b^{3}\)</li><li>\(6x^{3}-9x^{2}+3x\)</li><li>\(4x^{2}y+8xy^{2}-12xy\)</li><li>\(20m^{4}-30m^{3}+10m^{2}\)</li><li>\(2\pi r^{2}+2\pi rh\)</li><li>\(x(x+3)+5(x+3)\)</li><li>\(2a(b-4)-3(b-4)\)</li><li>\(7x^{2}y^{3}z-14xy^{2}z^{2}\)</li></ol>
+  <details class="ans"><summary>答案</summary><ol class="qs"><li>\(5a^{2}b^{2}(3a+5b)\)</li><li>\(3x(2x^{2}-3x+1)\)</li><li>\(4xy(x+2y-3)\)</li><li>\(10m^{2}(2m^{2}-3m+1)\)</li><li>\(2\pi r(r+h)\)</li><li>\((x+3)(x+5)\)</li><li>\((b-4)(2a-3)\)</li><li>\(7xy^{2}z(xy-2z)\)</li></ol></details>
+</div>
+<div class="level lv3">
+  <div class="lv-head">
+    <span class="lv-chip">L3</span><span class="lv-name">提高</span>
+    <span class="lv-count">6 题</span>
+    <label class="done"><input type="checkbox" id="done-u3-factor-2" data-key="u3-factor-2"> 完成</label>
+  </div>
+  <p class="instr">Factorise by grouping.</p>
+  <ol class="qs"><li>\(xy+3x+2y+6\)</li><li>\(ab-2a+5b-10\)</li><li>\(2x^{2}+6x+xy+3y\)</li><li>\(x^{3}+2x^{2}+3x+6\)</li><li>\(6pq-9p-4q+6\)</li><li>\((x-1)^{2}+3(x-1)\)</li></ol>
+  <details class="ans"><summary>答案</summary><ol class="qs"><li>\((x+2)(y+3)\)</li><li>\((a+5)(b-2)\)</li><li>\((x+3)(2x+y)\)</li><li>\((x+2)(x^{2}+3)\)</li><li>\((2q-3)(3p-2)\)</li><li>\((x-1)(x+2)\)</li></ol></details>
+</div>
+<div class="level lv4">
+  <div class="lv-head">
+    <span class="lv-chip">挑战</span><span class="lv-name">挑战</span>
+    <span class="lv-count">3 题</span>
+    <label class="done"><input type="checkbox" id="done-u3-factor-3" data-key="u3-factor-3"> 完成</label>
+  </div>
+  
+  <ol class="qs wide"><li>Factorise \(3x^{n+2}-6x^{n}\).</li><li>Explain why \(n^{2}+n\) is always even for any integer \(n\).</li><li>Factorise fully \(a^{2}b-ab^{2}+a^{2}-ab\).</li></ol>
+  <details class="ans"><summary>答案</summary><ol class="qs wide"><li>\(3x^{n}(x^{2}-2)\)</li><li>\(n^{2}+n=n(n+1)\) 是两个连续整数的积，其中一个一定是偶数</li><li>\(a(a-b)(b+1)\)</li></ol></details>
+</div>
+</section>
+<section class="topic" id="u3-subject">
+  <header class="topic-head">
+    <p class="unit">Unit 3 · Trending Equations</p>
+    <h3>改变主语 <span class="en">Changing the Subject</span></h3>
+    <div class="meta"><span class="tag">复习</span><span class="cnt">23 题</span></div>
+  </header>
+  <div class="explain"><p class="key-label">讲解 Explanation</p><p>“Make \(t\) the subject” 就是把公式变成 \(t=\ldots\)。方法和解方程一样：等号两边做相同的反向运算。顺序是“后做的先撤”：先移走加减，再处理乘除，最后处理平方或开方。要求的字母出现两次时，把含它的项都移到同一边，再提公因式。</p><p class="ex"><b>例</b>\(v=u+at\)，求 \(t\)：\(v-u=at\)，所以 \(t=\dfrac{v-u}{a}\)</p></div>
+  <div class="key"><p class="key-label">要点 Key ideas</p><ul><li>加 ↔ 减，乘 ↔ 除，平方 ↔ 开方</li><li>有分母先两边同乘分母</li><li>字母出现两次：移到同一边 → 提公因式 → 除</li><li>开平方时，若题目无说明，物理量取正值</li></ul></div>
+  
+<div class="level lv1">
+  <div class="lv-head">
+    <span class="lv-chip">L1</span><span class="lv-name">基础</span>
+    <span class="lv-count">8 题</span>
+    <label class="done"><input type="checkbox" id="done-u3-subject-0" data-key="u3-subject-0"> 完成</label>
+  </div>
+  <p class="instr">Make the letter in brackets the subject.</p>
+  <ol class="qs"><li>\(y=x+5\quad(x)\)</li><li>\(P=4s\quad(s)\)</li><li>\(y=3x-2\quad(x)\)</li><li>\(A=lw\quad(w)\)</li><li>\(C=2\pi r\quad(r)\)</li><li>\(v=u+at\quad(a)\)</li><li>\(y=mx+c\quad(m)\)</li><li>\(F=ma\quad(a)\)</li></ol>
+  <details class="ans"><summary>答案</summary><ol class="qs"><li>\(x=y-5\)</li><li>\(s=\frac P4\)</li><li>\(x=\frac{y+2}{3}\)</li><li>\(w=\frac Al\)</li><li>\(r=\frac{C}{2\pi}\)</li><li>\(a=\frac{v-u}{t}\)</li><li>\(m=\frac{y-c}{x}\)</li><li>\(a=\frac Fm\)</li></ol></details>
+</div>
+<div class="level lv2">
+  <div class="lv-head">
+    <span class="lv-chip">L2</span><span class="lv-name">熟练</span>
+    <span class="lv-count">8 题</span>
+    <label class="done"><input type="checkbox" id="done-u3-subject-1" data-key="u3-subject-1"> 完成</label>
+  </div>
+  <p class="instr">Make the letter in brackets the subject.</p>
+  <ol class="qs"><li>\(A=\frac12bh\quad(h)\)</li><li>\(V=\pi r^{2}h\quad(h)\)</li><li>\(A=\pi r^{2}\quad(r)\)</li><li>\(E=\frac12mv^{2}\quad(v)\)</li><li>\(s=\frac{(u+v)t}{2}\quad(u)\)</li><li>\(F=\frac95C+32\quad(C)\)</li><li>\(T=2\pi\sqrt{\frac Lg}\quad(L)\)</li><li>\(v^{2}=u^{2}+2as\quad(s)\)</li></ol>
+  <details class="ans"><summary>答案</summary><ol class="qs"><li>\(h=\frac{2A}{b}\)</li><li>\(h=\frac{V}{\pi r^{2}}\)</li><li>\(r=\sqrt{\frac A\pi}\)</li><li>\(v=\sqrt{\frac{2E}{m}}\)</li><li>\(u=\frac{2s}{t}-v\)</li><li>\(C=\frac{5(F-32)}{9}\)</li><li>\(L=\frac{gT^{2}}{4\pi^{2}}\)</li><li>\(s=\frac{v^{2}-u^{2}}{2a}\)</li></ol></details>
+</div>
+<div class="level lv3">
+  <div class="lv-head">
+    <span class="lv-chip">L3</span><span class="lv-name">提高</span>
+    <span class="lv-count">5 题</span>
+    <label class="done"><input type="checkbox" id="done-u3-subject-2" data-key="u3-subject-2"> 完成</label>
+  </div>
+  <p class="instr">The new subject appears more than once.</p>
+  <ol class="qs"><li>\(ax+b=cx+d\quad(x)\)</li><li>\(y=\dfrac{x+2}{x-3}\quad(x)\)</li><li>\(p=\dfrac{2q+1}{q-4}\quad(q)\)</li><li>\(A=P+Prt\quad(P)\)</li><li>\(\dfrac1f=\dfrac1u+\dfrac1v\quad(v)\)</li></ol>
+  <details class="ans"><summary>答案</summary><ol class="qs"><li>\(x=\frac{d-b}{a-c}\)</li><li>\(x=\frac{3y+2}{y-1}\)</li><li>\(q=\frac{4p+1}{p-2}\)</li><li>\(P=\frac{A}{1+rt}\)</li><li>\(v=\frac{fu}{u-f}\)</li></ol></details>
+</div>
+<div class="level lv4">
+  <div class="lv-head">
+    <span class="lv-chip">挑战</span><span class="lv-name">挑战</span>
+    <span class="lv-count">2 题</span>
+    <label class="done"><input type="checkbox" id="done-u3-subject-3" data-key="u3-subject-3"> 完成</label>
+  </div>
+  
+  <ol class="qs wide"><li>\(E=mgh+\frac12mv^{2}\). Make \(m\) the subject.</li><li>\(y=\sqrt{\dfrac{x+1}{x-1}}\). Make \(x\) the subject.</li></ol>
+  <details class="ans"><summary>答案</summary><ol class="qs wide"><li>\(m=\frac{2E}{2gh+v^{2}}\)</li><li>\(x=\frac{y^{2}+1}{y^{2}-1}\)</li></ol></details>
+</div>
+</section>
+<section class="topic" id="u3-lineq">
+  <header class="topic-head">
+    <p class="unit">Unit 3 · Trending Equations</p>
+    <h3>一次方程 <span class="en">Solving Linear Equations</span></h3>
+    <div class="meta"><span class="tag hot">必练计算</span><span class="cnt">26 题</span><a class="to-drill" href="#drills">随机练习 →</a></div>
+  </header>
+  <div class="explain"><p class="key-label">讲解 Explanation</p><p>目标是把 \(x\) 单独留在等号一边。步骤：去括号 → 去分母（两边同乘所有分母的最小公倍数）→ 移项（含 \(x\) 的项移到一边，数字移到另一边）→ 合并 → 两边除以 \(x\) 的系数。最后把答案代回原方程检验。</p><p class="ex"><b>例</b>\(\dfrac{x+1}{2}-\dfrac{x-2}{3}=2\)，两边 ×6：\(3(x+1)-2(x-2)=12\) → \(3x+3-2x+4=12\) → \(x=5\)</p></div>
+  <div class="key"><p class="key-label">要点 Key ideas</p><ul><li>去分母时每一项都要乘，包括右边的整数</li><li>分数前是负号，去分母后整个分子要加括号</li><li>解完代回检验</li><li>得到 \(0=0\)：所有 \(x\) 都成立（identity）；得到 \(0=5\)：无解</li></ul></div>
+  
+<div class="level lv1">
+  <div class="lv-head">
+    <span class="lv-chip">L1</span><span class="lv-name">基础</span>
+    <span class="lv-count">10 题</span>
+    <label class="done"><input type="checkbox" id="done-u3-lineq-0" data-key="u3-lineq-0"> 完成</label>
+  </div>
+  <p class="instr">Solve.</p>
+  <ol class="qs"><li>\(3x+5=20\)</li><li>\(7-2x=1\)</li><li>\(\frac x4-3=2\)</li><li>\(5x-8=3x+4\)</li><li>\(2(x+3)=14\)</li><li>\(4(2x-1)=3(x+2)\)</li><li>\(6-(x-2)=3x\)</li><li>\(\frac{2x}{3}=8\)</li><li>\(0.5x+1.2=3.7\)</li><li>\(9=3(4-x)\)</li></ol>
+  <details class="ans"><summary>答案</summary><ol class="qs"><li>\(x=5\)</li><li>\(x=3\)</li><li>\(x=20\)</li><li>\(x=6\)</li><li>\(x=4\)</li><li>\(x=2\)</li><li>\(x=2\)</li><li>\(x=12\)</li><li>\(x=5\)</li><li>\(x=1\)</li></ol></details>
+</div>
+<div class="level lv2">
+  <div class="lv-head">
+    <span class="lv-chip">L2</span><span class="lv-name">熟练</span>
+    <span class="lv-count">8 题</span>
+    <label class="done"><input type="checkbox" id="done-u3-lineq-1" data-key="u3-lineq-1"> 完成</label>
+  </div>
+  <p class="instr">Solve. Give exact answers.</p>
+  <ol class="qs"><li>\(\dfrac{x+3}{4}=\dfrac{x-1}{2}\)</li><li>\(\dfrac{2x-1}{3}+\dfrac{x+2}{4}=3\)</li><li>\(\dfrac x2+\dfrac x3=10\)</li><li>\(3(x-2)-2(x+1)=5\)</li><li>\(5-\dfrac{2x-3}{4}=x\)</li><li>\(\dfrac{2}{x+1}=\dfrac{3}{x-2}\)</li><li>\(0.2(x-5)=0.5x+1\)</li><li>\(\dfrac{3x-2}{5}=\dfrac{x+4}{3}\)</li></ol>
+  <details class="ans"><summary>答案</summary><ol class="qs"><li>\(x=5\)</li><li>\(x=\frac{34}{11}\)</li><li>\(x=12\)</li><li>\(x=13\)</li><li>\(x=\frac{23}{6}\)</li><li>\(x=-7\)</li><li>\(x=-\frac{20}{3}\)</li><li>\(x=\frac{13}{2}\)</li></ol></details>
+</div>
+<div class="level lv3">
+  <div class="lv-head">
+    <span class="lv-chip">L3</span><span class="lv-name">提高</span>
+    <span class="lv-count">5 题</span>
+    <label class="done"><input type="checkbox" id="done-u3-lineq-2" data-key="u3-lineq-2"> 完成</label>
+  </div>
+  <p class="instr">Form an equation and solve it.</p>
+  <ol class="qs wide"><li>Three consecutive integers add up to 84. Find them.</li><li>A rectangle's length is 3 cm more than twice its width. Its perimeter is 42 cm. Find its dimensions.</li><li>A mother is 4 times as old as her son. In 20 years she will be twice as old as him. Find their ages.</li><li>Taxi A charges HKD 30 plus HKD 4 per km. Taxi B charges HKD 18 plus HKD 6 per km. For what distance do they cost the same?</li><li>The mean of 5 tests is 78. What score on a 6th test makes the mean 80?</li></ol>
+  <details class="ans"><summary>答案</summary><ol class="qs wide"><li>27, 28, 29</li><li>宽 6 cm，长 15 cm</li><li>儿子 10 岁，母亲 40 岁</li><li>6 km</li><li>90</li></ol></details>
+</div>
+<div class="level lv4">
+  <div class="lv-head">
+    <span class="lv-chip">挑战</span><span class="lv-name">挑战</span>
+    <span class="lv-count">3 题</span>
+    <label class="done"><input type="checkbox" id="done-u3-lineq-3" data-key="u3-lineq-3"> 完成</label>
+  </div>
+  
+  <ol class="qs wide"><li>Solve \(3(2x-1)-2(3x+1)=-5\). What do you notice?</li><li>Solve \(2(x+3)=2x+5\).</li><li>For what value of \(k\) does \(kx+3=2x+7\) have no solution?</li></ol>
+  <details class="ans"><summary>答案</summary><ol class="qs wide"><li>化简得 \(-5=-5\)，对所有 \(x\) 都成立（identity 恒等式）</li><li>化简得 \(6=5\)，无解</li><li>\(k=2\)</li></ol></details>
+</div>
+</section>
+<section class="topic" id="u3-ineq">
+  <header class="topic-head">
+    <p class="unit">Unit 3 · Trending Equations</p>
+    <h3>一次不等式 <span class="en">Linear Inequalities</span></h3>
+    <div class="meta"><span class="tag hot">必练计算</span><span class="cnt">24 题</span><a class="to-drill" href="#drills">随机练习 →</a></div>
+  </header>
+  <div class="explain"><p class="key-label">讲解 Explanation</p><p>解法和方程几乎一样，唯一的区别：两边同乘或同除以一个负数时，不等号要反向。答案可以画在数轴上：\(\lt\)、\(\gt\) 用空心圆，\(\le\)、\(\ge\) 用实心圆。双重不等式（如 \(-3\lt 2x+1\le7\)）的三部分要同时做相同运算。</p><p class="ex"><b>例</b>\(5-2x\gt11\) → \(-2x\gt6\) → \(x\lt-3\)（除以 −2，不等号反过来）</p></div>
+  <div class="key"><p class="key-label">要点 Key ideas</p><ul><li>乘或除以负数 → 不等号反向</li><li>数轴：空心圆 = 不含端点，实心圆 = 含端点</li><li>双重不等式三部分一起做</li><li>“at least” = \(\ge\)，“at most” = \(\le\)，“more than” = \(\gt\)</li></ul></div>
+  
+<div class="level lv1">
+  <div class="lv-head">
+    <span class="lv-chip">L1</span><span class="lv-name">基础</span>
+    <span class="lv-count">10 题</span>
+    <label class="done"><input type="checkbox" id="done-u3-ineq-0" data-key="u3-ineq-0"> 完成</label>
+  </div>
+  <p class="instr">Solve.</p>
+  <ol class="qs"><li>\(x+4\gt9\)</li><li>\(3x\le12\)</li><li>\(2x-1\lt7\)</li><li>\(\frac x3\ge2\)</li><li>\(-4x\lt20\)</li><li>\(5-x\ge2\)</li><li>\(3x+2\gt x+10\)</li><li>\(-\frac x2\le3\)</li><li>\(4(x-1)\lt8\)</li><li>\(7-3x\ge1\)</li></ol>
+  <details class="ans"><summary>答案</summary><ol class="qs"><li>\(x\gt5\)</li><li>\(x\le4\)</li><li>\(x\lt4\)</li><li>\(x\ge6\)</li><li>\(x\gt-5\)</li><li>\(x\le3\)</li><li>\(x\gt4\)</li><li>\(x\ge-6\)</li><li>\(x\lt3\)</li><li>\(x\le2\)</li></ol></details>
+</div>
+<div class="level lv2">
+  <div class="lv-head">
+    <span class="lv-chip">L2</span><span class="lv-name">熟练</span>
+    <span class="lv-count">8 题</span>
+    <label class="done"><input type="checkbox" id="done-u3-ineq-1" data-key="u3-ineq-1"> 完成</label>
+  </div>
+  <p class="instr">Solve.</p>
+  <ol class="qs"><li>\(2(3-x)\gt x+9\)</li><li>\(\dfrac{x+2}{3}\le\dfrac{x-1}{2}\)</li><li>\(-3\lt2x+1\le7\)</li><li>\(1\le5-2x\lt9\)</li><li>List the integers that satisfy \(-3\lt2x+1\le7\).</li><li>Find the smallest integer \(x\) with \(3x-7\gt11-x\).</li><li>\(\dfrac x2-\dfrac x5\ge3\)</li><li>Write as an inequality: all numbers greater than −1 but at most 4.</li></ol>
+  <details class="ans"><summary>答案</summary><ol class="qs"><li>\(x\lt-1\)</li><li>\(x\ge7\)</li><li>\(-2\lt x\le3\)</li><li>\(-2\lt x\le2\)</li><li>−1, 0, 1, 2, 3</li><li>\(x\gt4.5\)，最小整数 5</li><li>\(x\ge10\)</li><li>\(-1\lt x\le4\)</li></ol></details>
+</div>
+<div class="level lv3">
+  <div class="lv-head">
+    <span class="lv-chip">L3</span><span class="lv-name">提高</span>
+    <span class="lv-count">4 题</span>
+    <label class="done"><input type="checkbox" id="done-u3-ineq-2" data-key="u3-ineq-2"> 完成</label>
+  </div>
+  <p class="instr">Form an inequality and solve it.</p>
+  <ol class="qs wide"><li>A phone plan costs HKD 98 a month plus HKD 0.5 per extra minute. The budget is at most HKD 150. How many extra minutes can be used?</li><li>Test scores are 72, 85 and 78. What score on the 4th test gives a mean of at least 80?</li><li>A square has side \((2x-3)\) cm and perimeter less than 36 cm. Find the possible values of \(x\).</li><li>Find the values of \(x\) that satisfy both \(2x+3\gt7\) and \(3x-1\le14\).</li></ol>
+  <details class="ans"><summary>答案</summary><ol class="qs wide"><li>\(98+0.5m\le150\)，\(m\le104\) 分钟</li><li>\(\frac{235+x}{4}\ge80\)，\(x\ge85\)</li><li>\(2x-3\gt0\) 且 \(4(2x-3)\lt36\) → \(1.5\lt x\lt6\)</li><li>\(2\lt x\le5\)</li></ol></details>
+</div>
+<div class="level lv4">
+  <div class="lv-head">
+    <span class="lv-chip">挑战</span><span class="lv-name">挑战</span>
+    <span class="lv-count">2 题</span>
+    <label class="done"><input type="checkbox" id="done-u3-ineq-3" data-key="u3-ineq-3"> 完成</label>
+  </div>
+  
+  <ol class="qs wide"><li>Solve \(x-3\lt2x+1\lt x+5\).</li><li>Why can't you multiply both sides of \(\dfrac{x}{x-2}\gt1\) by \((x-2)\) straight away? Solve it.</li></ol>
+  <details class="ans"><summary>答案</summary><ol class="qs wide"><li>\(-4\lt x\lt4\)</li><li>不知道 \(x-2\) 的正负。移项：\(\frac{2}{x-2}\gt0\)，所以 \(x\gt2\)</li></ol></details>
+</div>
+</section>
+<section class="topic" id="u3-abs">
+  <header class="topic-head">
+    <p class="unit">Unit 3 · Trending Equations</p>
+    <h3>绝对值方程与不等式 <span class="en">Absolute Value</span></h3>
+    <div class="meta"><span class="tag">单元标题内容</span><span class="cnt">22 题</span></div>
+  </header>
+  <div class="explain"><p class="key-label">讲解 Explanation</p><p>\(|x|\) 表示 \(x\) 到 0 的距离，所以永远 \(\ge0\)。\(|A|=k\)（\(k\gt0\)）要分两种情况：\(A=k\) 或 \(A=-k\)。\(|A|\lt k\) 表示 \(-k\lt A\lt k\)（夹在中间）；\(|A|\gt k\) 表示 \(A\gt k\) 或 \(A\lt-k\)（往两边走）。\(k\lt0\) 时 \(|A|=k\) 无解。</p><p class="ex"><b>例</b>\(|2x-3|=7\) → \(2x-3=7\) 或 \(2x-3=-7\) → \(x=5\) 或 \(x=-2\)</p></div>
+  <div class="key"><p class="key-label">要点 Key ideas</p><ul><li>\(|A|=k\Rightarrow A=k\) 或 \(A=-k\)</li><li>\(|A|\lt k\Rightarrow -k\lt A\lt k\)</li><li>\(|A|\gt k\Rightarrow A\gt k\) 或 \(A\lt -k\)</li><li>\(|x-a|\) = 数轴上 \(x\) 到 \(a\) 的距离</li><li>先把绝对值单独放一边，再拆</li></ul></div>
+  
+<div class="level lv1">
+  <div class="lv-head">
+    <span class="lv-chip">L1</span><span class="lv-name">基础</span>
+    <span class="lv-count">8 题</span>
+    <label class="done"><input type="checkbox" id="done-u3-abs-0" data-key="u3-abs-0"> 完成</label>
+  </div>
+  <p class="instr">Evaluate or solve.</p>
+  <ol class="qs"><li>\(|-6|\)</li><li>\(|3-8|\)</li><li>\(|x|=4\)</li><li>\(|x-2|=5\)</li><li>\(|x+1|=3\)</li><li>\(|2x|=10\)</li><li>\(|x|=-2\)</li><li>\(|x-5|=0\)</li></ol>
+  <details class="ans"><summary>答案</summary><ol class="qs"><li>\(6\)</li><li>\(5\)</li><li>\(x=\pm4\)</li><li>\(x=7\) 或 \(x=-3\)</li><li>\(x=2\) 或 \(x=-4\)</li><li>\(x=\pm5\)</li><li>无解</li><li>\(x=5\)</li></ol></details>
+</div>
+<div class="level lv2">
+  <div class="lv-head">
+    <span class="lv-chip">L2</span><span class="lv-name">熟练</span>
+    <span class="lv-count">8 题</span>
+    <label class="done"><input type="checkbox" id="done-u3-abs-1" data-key="u3-abs-1"> 完成</label>
+  </div>
+  <p class="instr">Solve.</p>
+  <ol class="qs"><li>\(|3x+2|=11\)</li><li>\(|4-x|=6\)</li><li>\(|x|\lt3\)</li><li>\(|x|\ge5\)</li><li>\(|x-1|\le4\)</li><li>\(|x+2|\gt3\)</li><li>\(|2x-1|\lt9\)</li><li>\(2|x-3|+1=9\)</li></ol>
+  <details class="ans"><summary>答案</summary><ol class="qs"><li>\(x=3\) 或 \(x=-\frac{13}{3}\)</li><li>\(x=-2\) 或 \(x=10\)</li><li>\(-3\lt x\lt3\)</li><li>\(x\le-5\) 或 \(x\ge5\)</li><li>\(-3\le x\le5\)</li><li>\(x\gt1\) 或 \(x\lt-5\)</li><li>\(-4\lt x\lt5\)</li><li>\(x=7\) 或 \(x=-1\)</li></ol></details>
+</div>
+<div class="level lv3">
+  <div class="lv-head">
+    <span class="lv-chip">L3</span><span class="lv-name">提高</span>
+    <span class="lv-count">4 题</span>
+    <label class="done"><input type="checkbox" id="done-u3-abs-2" data-key="u3-abs-2"> 完成</label>
+  </div>
+  
+  <ol class="qs wide"><li>Solve \(|3x-6|\ge9\).</li><li>Solve \(|x-4|=|x+2|\).</li><li>Write \(-2\lt x\lt8\) as an absolute value inequality.</li><li>A machine fills bottles with 500 mL, with an allowed error of 4 mL. Write and solve an absolute value inequality for the volume \(V\).</li></ol>
+  <details class="ans"><summary>答案</summary><ol class="qs wide"><li>\(x\ge5\) 或 \(x\le-1\)</li><li>\(x=1\)（到 4 和到 −2 距离相等的点）</li><li>中点 3，半径 5：\(|x-3|\lt5\)</li><li>\(|V-500|\le4\)，\(496\le V\le504\)</li></ol></details>
+</div>
+<div class="level lv4">
+  <div class="lv-head">
+    <span class="lv-chip">挑战</span><span class="lv-name">挑战</span>
+    <span class="lv-count">2 题</span>
+    <label class="done"><input type="checkbox" id="done-u3-abs-3" data-key="u3-abs-3"> 完成</label>
+  </div>
+  
+  <ol class="qs wide"><li>Solve \(|2x+1|=x+5\). Check your answers.</li><li>Solve \(|x-1|+|x+1|=4\).</li></ol>
+  <details class="ans"><summary>答案</summary><ol class="qs wide"><li>\(x=4\) 或 \(x=-2\)（代回都成立）</li><li>\(x=\pm2\)</li></ol></details>
+</div>
+</section>
+<section class="topic" id="u3-longdiv">
+  <header class="topic-head">
+    <p class="unit">Unit 3 · Trending Equations</p>
+    <h3>多项式长除法 <span class="en">Polynomial Long Division</span></h3>
+    <div class="meta"><span class="tag hot">必练计算</span><span class="cnt">23 题</span></div>
+  </header>
+  <div class="explain"><p class="key-label">讲解 Explanation</p><p>和数字长除法一样：用被除式的首项 ÷ 除式的首项，得到商的一项；用这一项乘除式，写在下面相减；把下一项拿下来，重复。缺少的次数要用 0 补位，例如 \(x^{3}-2\) 写成 \(x^{3}+0x^{2}+0x-2\)。结果写成：被除式 = 除式 × 商 + 余数，余数的次数比除式低。</p><p class="ex"><b>例</b>\((6y^{2}+29y+35)\div(3y+7)\)：\(6y^{2}\div3y=2y\)，减去 \(6y^{2}+14y\) 得 \(15y+35\)；\(15y\div3y=5\)，减去 \(15y+35\) 得 0。商 \(2y+5\)，余数 0</p></div>
+  <div class="key"><p class="key-label">要点 Key ideas</p><ul><li>Dividend 被除式 = Divisor 除式 × Quotient 商 + Remainder 余数</li><li>每一步只看首项：首项 ÷ 首项</li><li>相减时整行变号，最容易出错</li><li>缺项补 0</li><li>检验：商 × 除式 + 余数 = 被除式</li></ul></div>
+  
+<div class="level lv1">
+  <div class="lv-head">
+    <span class="lv-chip">L1</span><span class="lv-name">基础</span>
+    <span class="lv-count">8 题</span>
+    <label class="done"><input type="checkbox" id="done-u3-longdiv-0" data-key="u3-longdiv-0"> 完成</label>
+  </div>
+  <p class="instr">Divide. The remainder is 0.</p>
+  <ol class="qs"><li>\((x^{2}+5x+6)\div(x+2)\)</li><li>\((x^{2}-x-12)\div(x-4)\)</li><li>\((x^{2}+7x+10)\div(x+5)\)</li><li>\((2x^{2}+7x+3)\div(x+3)\)</li><li>\((6x^{2}-x-2)\div(2x+1)\)</li><li>\((x^{2}-9)\div(x-3)\)</li><li>\((3x^{2}+10x-8)\div(x+4)\)</li><li>\((8x^{2}+10x-3)\div(4x-1)\)</li></ol>
+  <details class="ans"><summary>答案</summary><ol class="qs"><li>\(x+3\)</li><li>\(x+3\)</li><li>\(x+2\)</li><li>\(2x+1\)</li><li>\(3x-2\)</li><li>\(x+3\)</li><li>\(3x-2\)</li><li>\(2x+3\)</li></ol></details>
+</div>
+<div class="level lv2">
+  <div class="lv-head">
+    <span class="lv-chip">L2</span><span class="lv-name">熟练</span>
+    <span class="lv-count">8 题</span>
+    <label class="done"><input type="checkbox" id="done-u3-longdiv-1" data-key="u3-longdiv-1"> 完成</label>
+  </div>
+  <p class="instr">Divide. Give the quotient and the remainder.</p>
+  <ol class="qs wide"><li>\((x^{2}+4x+7)\div(x+1)\)</li><li>\((2x^{2}-3x+5)\div(x-2)\)</li><li>\((x^{3}+2x^{2}-5x-6)\div(x+1)\)</li><li>\((x^{3}-7x+6)\div(x-2)\)</li><li>\((2x^{3}+3x^{2}-x+4)\div(x+2)\)</li><li>\((x^{3}-8)\div(x-2)\)</li><li>\((4x^{3}-6x^{2}+2x-1)\div(2x-1)\)</li><li>\((3x^{3}+5x^{2}-11x+3)\div(3x-1)\)</li></ol>
+  <details class="ans"><summary>答案</summary><ol class="qs wide"><li>商 \(x+3\)，余数 4</li><li>商 \(2x+1\)，余数 7</li><li>商 \(x^{2}+x-6\)，余数 0</li><li>补 \(0x^{2}\)；商 \(x^{2}+2x-3\)，余数 0</li><li>商 \(2x^{2}-x+1\)，余数 2</li><li>商 \(x^{2}+2x+4\)，余数 0</li><li>商 \(2x^{2}-2x\)，余数 −1</li><li>商 \(x^{2}+2x-3\)，余数 0</li></ol></details>
+</div>
+<div class="level lv3">
+  <div class="lv-head">
+    <span class="lv-chip">L3</span><span class="lv-name">提高</span>
+    <span class="lv-count">6 题</span>
+    <label class="done"><input type="checkbox" id="done-u3-longdiv-2" data-key="u3-longdiv-2"> 完成</label>
+  </div>
+  <p class="instr">Applications.</p>
+  <ol class="qs wide"><li>The volume of a box is \((40x^{3}+34x^{2}-5x-6)\) cm³. Its width is \((2x+1)\) cm and its length is \((4x+3)\) cm. Find its height.</li><li>A rectangle has area \((6y^{2}+29y+35)\) square units and length \((3y+7)\). Find its width.</li><li>A cuboid has volume \(120x^{3}+292x^{2}+40x-192\). Two edges are \((4x+6)\) and \((5x+8)\). Find the third edge.</li><li>A triangle has area \(x^{3}+4x^{2}+x-6\) and base \((x+2)\). Find its height.</li><li>When \(P(x)\) is divided by \((x-3)\) the quotient is \(x^{2}+2x-1\) and the remainder is 5. Find \(P(x)\).</li><li>Divide \(x^{4}-1\) by \(x-1\).</li></ol>
+  <details class="ans"><summary>答案</summary><ol class="qs wide"><li>\(h=5x-2\) cm</li><li>\(2y+5\)</li><li>\(6x-4\)</li><li>\(h=\frac{2A}{b}=2x^{2}+4x-6\)</li><li>\(x^{3}-x^{2}-7x+8\)</li><li>\(x^{3}+x^{2}+x+1\)</li></ol></details>
+</div>
+<div class="level lv4">
+  <div class="lv-head">
+    <span class="lv-chip">挑战</span><span class="lv-name">挑战</span>
+    <span class="lv-count">1 题</span>
+    <label class="done"><input type="checkbox" id="done-u3-longdiv-3" data-key="u3-longdiv-3"> 完成</label>
+  </div>
+  
+  <ol class="qs wide"><li>Divide \(2x^{3}+x^{2}-8x+5\) by \(x^{2}+x-3\).</li></ol>
+  <details class="ans"><summary>答案</summary><ol class="qs wide"><li>商 \(2x-1\)，余数 \(-x+2\)</li></ol></details>
+</div>
+</section>
+<section class="topic" id="u3-synth">
+  <header class="topic-head">
+    <p class="unit">Unit 3 · Trending Equations</p>
+    <h3>综合除法与因式定理 <span class="en">Synthetic Division & Factor Theorem</span></h3>
+    <div class="meta"><span class="tag hot">必练计算</span><span class="cnt">24 题</span><a class="to-drill" href="#drills">随机练习 →</a></div>
+  </header>
+  <div class="explain"><p class="key-label">讲解 Explanation</p><p>除以 \((x-a)\) 时，可以只写系数：把 \(a\) 写在左边，第一个系数照抄下来；然后“乘 \(a\)，加到下一列”，一直重复。最后一个数是余数，前面的数是商的系数（商比被除式低一次）。除以 \((x+3)\) 时 \(a=-3\)；缺项要写 0。余数定理：\(P(x)\div(x-a)\) 的余数等于 \(P(a)\)。因式定理（Zhi Challenge）：如果 \(P(a)=0\)，那么 \((x-a)\) 是 \(P(x)\) 的因式。</p><p class="ex"><b>例</b>\((3x^{5}-x^{4}+2x^{2}-1)\div(x-3)\)：系数 3, −1, 0, 2, 0, −1 → 3, 8, 24, 74, 222 | 665。商 \(3x^{4}+8x^{3}+24x^{2}+74x+222\)，余数 665</p></div>
+  <div class="key"><p class="key-label">要点 Key ideas</p><ul><li>左边写 \(a\)（除式 \(x-a\) 的根），缺项补 0</li><li>照抄 → 乘 \(a\) → 加 → 乘 \(a\) → 加 …</li><li>最后一个数是余数</li><li>余数定理：余数 \(=P(a)\)</li><li>因式定理：\(P(a)=0\Leftrightarrow(x-a)\) 是因式</li></ul></div>
+  
+<div class="level lv1">
+  <div class="lv-head">
+    <span class="lv-chip">L1</span><span class="lv-name">基础</span>
+    <span class="lv-count">8 题</span>
+    <label class="done"><input type="checkbox" id="done-u3-synth-0" data-key="u3-synth-0"> 完成</label>
+  </div>
+  <p class="instr">Use synthetic division.</p>
+  <ol class="qs"><li>\((x^{2}+5x+6)\div(x+3)\)</li><li>\((x^{2}-3x-10)\div(x-5)\)</li><li>\((2x^{2}+x-6)\div(x+2)\)</li><li>\((x^{3}+6x^{2}+11x+6)\div(x+1)\)</li><li>\((x^{3}-2x^{2}-5x+6)\div(x-3)\)</li><li>\((x^{2}+4x+1)\div(x-1)\)</li><li>\((2x^{3}-3x^{2}+4)\div(x-2)\)</li><li>\((x^{3}-27)\div(x-3)\)</li></ol>
+  <details class="ans"><summary>答案</summary><ol class="qs"><li>\(x+2\)</li><li>\(x+2\)</li><li>\(2x-3\)</li><li>\(x^{2}+5x+6\)</li><li>\(x^{2}+x-2\)</li><li>商 \(x+5\)，余数 6</li><li>商 \(2x^{2}+x+2\)，余数 8</li><li>\(x^{2}+3x+9\)</li></ol></details>
+</div>
+<div class="level lv2">
+  <div class="lv-head">
+    <span class="lv-chip">L2</span><span class="lv-name">熟练</span>
+    <span class="lv-count">8 题</span>
+    <label class="done"><input type="checkbox" id="done-u3-synth-1" data-key="u3-synth-1"> 完成</label>
+  </div>
+  
+  <ol class="qs wide"><li>\((x^{4}-3x^{3}+2x-5)\div(x-2)\)</li><li>\((2x^{4}+5x^{3}-x+3)\div(x+3)\)</li><li>\((x^{3}+2x^{2}-5x-6)\div(x-2)\)</li><li>\((3x^{3}-4x+1)\div(x+1)\)</li><li>Find the remainder when \(x^{3}-4x^{2}+2x+7\) is divided by \((x-3)\).</li><li>Find the remainder when \(2x^{3}+x^{2}-3\) is divided by \((x+2)\).</li><li>Is \((x-1)\) a factor of \(x^{3}-6x^{2}+11x-6\)?</li><li>Is \((x+2)\) a factor of \(x^{3}+x^{2}-4x+4\)?</li></ol>
+  <details class="ans"><summary>答案</summary><ol class="qs wide"><li>商 \(x^{3}-x^{2}-2x-2\)，余数 −9</li><li>商 \(2x^{3}-x^{2}+3x-10\)，余数 33</li><li>商 \(x^{2}+4x+3\)，余数 0</li><li>商 \(3x^{2}-3x-1\)，余数 2</li><li>\(P(3)=4\)</li><li>\(P(-2)=-15\)</li><li>\(P(1)=0\)，是</li><li>\(P(-2)=8\)，不是</li></ol></details>
+</div>
+<div class="level lv3">
+  <div class="lv-head">
+    <span class="lv-chip">L3</span><span class="lv-name">提高</span>
+    <span class="lv-count">5 题</span>
+    <label class="done"><input type="checkbox" id="done-u3-synth-2" data-key="u3-synth-2"> 完成</label>
+  </div>
+  <p class="instr">Factorise fully or solve.</p>
+  <ol class="qs wide"><li>Factorise \(x^{3}-6x^{2}+11x-6\).</li><li>Factorise \(x^{3}+2x^{2}-5x-6\).</li><li>Factorise \(2x^{3}-3x^{2}-3x+2\).</li><li>Solve \(x^{3}-7x+6=0\).</li><li>\((x+2)\) is a factor of \(x^{3}+kx^{2}-x-2\). Find \(k\).</li></ol>
+  <details class="ans"><summary>答案</summary><ol class="qs wide"><li>\((x-1)(x-2)(x-3)\)</li><li>\((x-2)(x+1)(x+3)\)</li><li>\((x-2)(2x-1)(x+1)\)</li><li>\(x=1,\ 2,\ -3\)</li><li>\(P(-2)=4k-8=0\)，\(k=2\)</li></ol></details>
+</div>
+<div class="level lv4">
+  <div class="lv-head">
+    <span class="lv-chip">挑战</span><span class="lv-name">挑战</span>
+    <span class="lv-count">3 题</span>
+    <label class="done"><input type="checkbox" id="done-u3-synth-3" data-key="u3-synth-3"> 完成</label>
+  </div>
+  
+  <ol class="qs wide"><li>\(P(x)=x^{3}+ax^{2}+bx-6\). Dividing by \((x-1)\) leaves remainder −3, and \((x+2)\) is a factor. Find \(a\) and \(b\).</li><li>Factorise \(x^{4}-5x^{2}+4\) fully.</li><li>Find the remainder when \(x^{100}-1\) is divided by \((x+1)\).</li></ol>
+  <details class="ans"><summary>答案</summary><ol class="qs wide"><li>\(a+b=2\)，\(2a-b=7\) → \(a=3\)，\(b=-1\)</li><li>\((x-1)(x+1)(x-2)(x+2)\)</li><li>\((-1)^{100}-1=0\)</li></ol></details>
+</div>
+</section>
+<section class="topic" id="u3-mixed">
+  <header class="topic-head">
+    <p class="unit">Unit 3 · Trending Equations</p>
+    <h3>单元综合（Criterion C 模拟） <span class="en">Unit 3 Mixed Practice</span></h3>
+    <div class="meta"><span class="tag hot">12月11日测评前</span><span class="cnt">10 题</span></div>
+  </header>
+  <div class="explain"><p class="key-label">讲解 Explanation</p><p>Criterion C（Communicating）看的是你怎样用数学语言表达：术语用得准不准、符号写得规不规范、步骤是否清楚有逻辑、最后有没有回到题目的问题下结论。每道题都写完整步骤，关键步骤旁边可以用一句英文说明在做什么。</p><p class="ex"><b>例</b>“Expand and simplify” 要写出展开的每一项再合并；“Show that” 要从左边推到右边，最后一行写出要证明的式子</p></div>
+  <div class="key"><p class="key-label">要点 Key ideas</p><ul><li>限时 30 分钟，做完再对答案</li><li>每步一行，等号对齐</li><li>结论句：Therefore, the height is \((5x-2)\) cm.</li></ul></div>
+  
+<div class="level lv3">
+  <div class="lv-head">
+    <span class="lv-chip">L3</span><span class="lv-name">综合</span>
+    <span class="lv-count">10 题</span>
+    <label class="done"><input type="checkbox" id="done-u3-mixed-0" data-key="u3-mixed-0"> 完成</label>
+  </div>
+  <p class="instr">Show all working and use correct vocabulary.</p>
+  <ol class="qs wide"><li>Explain in words what the distributive property says, and give an example.</li><li>State the degree, leading coefficient and constant term of \(P(x)=4-3x^{2}+2x^{5}\), and name it.</li><li>Expand and simplify \((2x-3)(x^{2}+x-4)\).</li><li>Factorise fully \(18a^{2}b-12ab^{2}+6ab\).</li><li>Divide \(2x^{3}-5x^{2}+x+2\) by \((x-2)\), then factorise it fully.</li><li>Make \(r\) the subject of \(V=\frac43\pi r^{3}\).</li><li>Solve \(3-2x\ge x-9\) and describe the number line.</li><li>Solve \(|x+3|\le5\).</li><li>A garden is \((x+4)\) m by \((2x-1)\) m and its perimeter is 42 m. Find \(x\) and the area.</li><li>Explain the difference between an expression, an equation and an identity, with an example of each.</li></ol>
+  <details class="ans"><summary>答案</summary><ol class="qs wide"><li>括号外的数要分别乘括号里的每一项：\(a(b+c)=ab+ac\)，如 \(3(x+4)=3x+12\)</li><li>次数 5，首项系数 2，常数项 4；quintic trinomial</li><li>\(2x^{3}-x^{2}-11x+12\)</li><li>\(6ab(3a-2b+1)\)</li><li>商 \(2x^{2}-x-1\)，余数 0；\((x-2)(2x+1)(x-1)\)</li><li>\(r=\sqrt[3]{\frac{3V}{4\pi}}\)</li><li>\(x\le4\)：在 4 处画实心圆，箭头向左</li><li>\(-8\le x\le2\)</li><li>\(6x+6=42\)，\(x=6\)；面积 \(10\times11=110\) m²</li><li>表达式没有等号（\(3x+2\)）；方程只对某些值成立（\(3x+2=8\)）；恒等式对所有值成立（\((x+1)^{2}=x^{2}+2x+1\)）</li></ol></details>
+</div>
+</section>
+  </section>
+
   <section class="part" id="part-a">
-    <div class="part-head"><h2>Part A · Extended Mathematics 4</h2><p>先练当前的 Unit 2，再复习 Unit 1 统计</p></div>
+    <div class="part-head"><h2>Part A · Extended Mathematics 4</h2><p>Unit 2 指数与根式（11月已考）+ Unit 1 统计，用来复习</p></div>
     
 <section class="topic" id="a-numbers">
   <header class="topic-head">
@@ -1322,6 +1858,206 @@ window.MathJax = {
   <details class="ans"><summary>答案</summary><ol class="qs wide"><li>\(t=\sqrt{\frac{2\times0.8}{9.8}}\approx0.404\) s，\(u=\frac{2.0}{0.404}\approx4.95\) m/s</li><li>到达墙时 t ≈ 1.57 s，高度 ≈ 13.2 m > 3 m，能越过</li><li>\(T=\frac{2u\sin\theta}{g}\)，\(R=u\cos\theta\cdot T\)，再用 \(2\sin\theta\cos\theta=\sin2\theta\)</li><li>\(4.9t^{2}-3t-1=0\)，\(t\approx0.852\) s，距离 ≈ 4.43 m</li></ol></details>
 </div>
 </section>
+<section class="topic" id="b-energy1">
+  <header class="topic-head">
+    <p class="unit">Module 3 · Energy</p>
+    <h3>能量形式、转化与效率 <span class="en">Energy Forms, Transfers & Efficiency</span></h3>
+    <div class="meta"><span class="tag">新单元</span><span class="cnt">22 题</span></div>
+  </header>
+  <div class="explain"><p class="key-label">讲解 Explanation</p><p>讲义把能量比作宇宙的“货币”：它不会凭空产生，也不会消失（能量守恒），只会在不同“账户”之间转移，如动能、重力势能、弹性势能、化学能、热能、电能、声能、光能。分析一个过程就是“跟着钱走”。有用的输出总是小于输入，差额通常变成热这种“低品质”能量。效率 = 有用输出 ÷ 总输入 × 100%。</p><p class="ex"><b>例</b>灯泡输入 60 J 电能，输出 12 J 光能：效率 \(=\frac{12}{60}=20\%\)，其余 48 J 变成热能</p></div>
+  <div class="key"><p class="key-label">要点 Key ideas</p><ul><li>能量单位：焦耳 J；1 kJ = 1000 J，1 MJ = \(10^{6}\) J</li><li>能量守恒：总输入 = 有用输出 + 浪费</li><li>效率 \(\eta=\frac{\text{useful output}}{\text{total input}}\times100\%\)</li><li>热机最高效率（讲义）：\(\eta=1-\frac{T_{cold}}{T_{hot}}\)，温度用开尔文 K = °C + 273</li><li>Rube Goldberg 项目：至少 3 种不同的能量转化</li></ul></div>
+  
+<div class="level lv1">
+  <div class="lv-head">
+    <span class="lv-chip">L1</span><span class="lv-name">基础</span>
+    <span class="lv-count">8 题</span>
+    <label class="done"><input type="checkbox" id="done-b-energy1-0" data-key="b-energy1-0"> 完成</label>
+  </div>
+  <p class="instr">Describe the main energy transfers.</p>
+  <ol class="qs wide"><li>A ball is dropped from a height.</li><li>A battery-powered torch is switched on.</li><li>A bow shoots an arrow.</li><li>A car brakes to a stop.</li><li>A solar panel charges a phone.</li><li>You eat breakfast and climb the stairs.</li><li>A wind turbine.</li><li>A bouncing ball bounces lower each time. Where does the energy go?</li></ol>
+  <details class="ans"><summary>答案</summary><ol class="qs wide"><li>重力势能 → 动能（落地时 → 热能、声能）</li><li>化学能 → 电能 → 光能 + 热能</li><li>弹性势能 → 动能</li><li>动能 → 热能（刹车片）+ 声能</li><li>光能 → 电能 → 化学能（电池）</li><li>化学能 → 重力势能 + 热能</li><li>风的动能 → 叶片动能 → 电能</li><li>变成热能、声能和形变，总能量仍然守恒</li></ol></details>
+</div>
+<div class="level lv2">
+  <div class="lv-head">
+    <span class="lv-chip">L2</span><span class="lv-name">熟练</span>
+    <span class="lv-count">8 题</span>
+    <label class="done"><input type="checkbox" id="done-b-energy1-1" data-key="b-energy1-1"> 完成</label>
+  </div>
+  <p class="instr">Calculate. Use g = 9.8 N/kg.</p>
+  <ol class="qs wide"><li>A motor uses 500 J and does 350 J of useful work. Find its efficiency.</li><li>A kettle takes in 2000 J; 1700 J heats the water. Find the efficiency and the energy wasted.</li><li>An LED takes in 10 J and is 40% efficient. How much light energy does it give out?</li><li>A machine is 25% efficient and must give 300 J of useful output. What input is needed?</li><li>A crane uses 50 000 J to lift 200 kg by 15 m. Find its efficiency.</li><li>1000 kg of water falls 50 m into a generator that is 80% efficient. How much electrical energy is produced?</li><li>A charger is 75% efficient and delivers 15 000 J to a battery. How much energy is taken from the wall?</li><li>Find the maximum efficiency of a heat engine working between 40 °C and 20 °C.</li></ol>
+  <details class="ans"><summary>答案</summary><ol class="qs wide"><li>70%</li><li>85%，浪费 300 J</li><li>4 J（浪费 6 J）</li><li>1200 J</li><li>有用 \(mgh=29\,400\) J，效率 58.8%</li><li>\(mgh=490\,000\) J，电能 392 000 J</li><li>20 000 J（浪费 5000 J）</li><li>\(1-\frac{293}{313}\approx6.4\%\)</li></ol></details>
+</div>
+<div class="level lv3">
+  <div class="lv-head">
+    <span class="lv-chip">L3</span><span class="lv-name">提高</span>
+    <span class="lv-count">4 题</span>
+    <label class="done"><input type="checkbox" id="done-b-energy1-2" data-key="b-energy1-2"> 完成</label>
+  </div>
+  
+  <ol class="qs wide"><li>A machine takes in 800 J: 520 J becomes useful kinetic energy, 200 J becomes heat and the rest is sound. Find the sound energy and the efficiency.</li><li>A motor (80% efficient) drives a pump (60% efficient). Find the overall efficiency.</li><li>A heat engine works between 600 K and 300 K. Find its maximum efficiency. How could it be improved?</li><li>Design a marble run with at least 3 different energy transfers. Name each transfer.</li></ol>
+  <details class="ans"><summary>答案</summary><ol class="qs wide"><li>声能 80 J，效率 65%</li><li>\(0.8\times0.6=48\%\)</li><li>50%；提高高温或降低低温</li><li>例如：抬高弹珠（重力势能）→ 下滑（动能）→ 压缩弹簧（弹性势能）→ 弹出（动能）→ 撞倒多米诺（动能 + 声能）</li></ol></details>
+</div>
+<div class="level lv4">
+  <div class="lv-head">
+    <span class="lv-chip">挑战</span><span class="lv-name">挑战</span>
+    <span class="lv-count">2 题</span>
+    <label class="done"><input type="checkbox" id="done-b-energy1-3" data-key="b-energy1-3"> 完成</label>
+  </div>
+  
+  <ol class="qs wide"><li>Why can't waste heat at 30 °C be used to boil water, even if there is a lot of it?</li><li>A power station is 40% efficient and produces 600 MJ of electrical energy. How much fuel energy is used, and how much is wasted?</li></ol>
+  <details class="ans"><summary>答案</summary><ol class="qs wide"><li>它是低品质能量，温差太小，无法把能量集中到 100 °C 以上</li><li>1500 MJ，浪费 900 MJ</li></ol></details>
+</div>
+</section>
+<section class="topic" id="b-energy2">
+  <header class="topic-head">
+    <p class="unit">Module 3 · Energy</p>
+    <h3>动能与势能 <span class="en">Kinetic, Gravitational & Elastic Energy</span></h3>
+    <div class="meta"><span class="tag hot">必练计算</span><span class="cnt">24 题</span><a class="to-drill" href="#drills">随机练习 →</a></div>
+  </header>
+  <div class="explain"><p class="key-label">讲解 Explanation</p><p>动能 \(KE=\frac12mv^{2}\)：速度翻倍，动能变成 4 倍。重力势能 \(GPE=mgh\)：只和高度变化有关，和走哪条路无关。弹簧遵守胡克定律 \(F=kx\)（力和伸长量成正比），储存的弹性势能是 \(E=\frac12kx^{2}\)。所有能量单位都是焦耳 J，计算前把质量换成 kg、速度换成 m/s、长度换成 m。</p><p class="ex"><b>例</b>2 kg 的球以 10 m/s 运动：\(KE=\frac12\times2\times10^{2}=100\) J；把它举高 5 m：\(GPE=2\times9.8\times5=98\) J</p></div>
+  <div class="key"><p class="key-label">要点 Key ideas</p><ul><li>\(KE=\frac12mv^{2}\)，\(GPE=mgh\)（\(g=9.8\) N/kg）</li><li>胡克定律 \(F=kx\)；弹性势能 \(E=\frac12kx^{2}\)</li><li>km/h ÷ 3.6 = m/s；g → kg ÷ 1000；cm → m ÷ 100</li><li>动能也可以写成 \(KE=\frac{p^{2}}{2m}\)（\(p=mv\)）</li></ul></div>
+  
+<div class="level lv1">
+  <div class="lv-head">
+    <span class="lv-chip">L1</span><span class="lv-name">基础</span>
+    <span class="lv-count">10 题</span>
+    <label class="done"><input type="checkbox" id="done-b-energy2-0" data-key="b-energy2-0"> 完成</label>
+  </div>
+  <p class="instr">Calculate. Use g = 9.8 N/kg.</p>
+  <ol class="qs wide"><li>KE of a 4 kg object moving at 3 m/s.</li><li>KE of a 0.5 kg ball at 20 m/s.</li><li>KE of a 1200 kg car at 15 m/s.</li><li>GPE gained when 2 kg is raised 3 m.</li><li>GPE gained by a 60 kg student climbing 12 m of stairs.</li><li>GPE of a 0.2 kg apple on a 1.5 m table.</li><li>A spring (k = 200 N/m) is stretched 0.1 m. Find the force and the energy stored.</li><li>A spring (k = 50 N/m) is pulled with 10 N. Find the extension.</li><li>A spring (k = 400 N/m) is compressed 0.05 m. Find the energy stored.</li><li>A 1000 kg car travels at 72 km/h. Find its KE.</li></ol>
+  <details class="ans"><summary>答案</summary><ol class="qs wide"><li>18 J</li><li>100 J</li><li>135 000 J</li><li>58.8 J</li><li>7056 J</li><li>2.94 J</li><li>20 N，1 J</li><li>0.2 m</li><li>0.5 J</li><li>20 m/s，200 000 J</li></ol></details>
+</div>
+<div class="level lv2">
+  <div class="lv-head">
+    <span class="lv-chip">L2</span><span class="lv-name">熟练</span>
+    <span class="lv-count">8 题</span>
+    <label class="done"><input type="checkbox" id="done-b-energy2-1" data-key="b-energy2-1"> 完成</label>
+  </div>
+  <p class="instr">Rearrange the formulas.</p>
+  <ol class="qs wide"><li>An 8 kg object has 400 J of KE. Find its speed.</li><li>An object at 3 m/s has 90 J of KE. Find its mass.</li><li>What happens to KE if the speed is tripled?</li><li>A 5 kg object has 245 J of GPE. Find its height.</li><li>A spring stores 2 J when stretched 0.1 m. Find k.</li><li>A spring (k = 800 N/m) stores 4 J. Find its extension.</li><li>A 0.5 kg ball moves at 4 m/s at a height of 2 m. Find its total mechanical energy.</li><li>A car has 50 kJ of KE at 10 m/s. Find its KE at 30 m/s.</li></ol>
+  <details class="ans"><summary>答案</summary><ol class="qs wide"><li>10 m/s</li><li>20 kg</li><li>变为 9 倍</li><li>5 m</li><li>400 N/m</li><li>0.1 m</li><li>4 + 9.8 = 13.8 J</li><li>450 kJ</li></ol></details>
+</div>
+<div class="level lv3">
+  <div class="lv-head">
+    <span class="lv-chip">L3</span><span class="lv-name">提高</span>
+    <span class="lv-count">4 题</span>
+    <label class="done"><input type="checkbox" id="done-b-energy2-2" data-key="b-energy2-2"> 完成</label>
+  </div>
+  
+  <ol class="qs wide"><li>A has mass 2 kg and speed 6 m/s; B has mass 8 kg and speed 3 m/s. Which has more KE?</li><li>Use \(KE=\frac{p^{2}}{2m}\) to find the KE of a 3 kg ball with momentum 6 kg m/s.</li><li>A spring (k = 300 N/m) compressed 0.2 m launches a 0.15 kg marble. Find the launch speed (no losses).</li><li>Bob throws a 2 kg ball forward at 10 m/s inside a train moving at 10 m/s. Find the ball's KE for Bob and for someone on the platform.</li></ol>
+  <details class="ans"><summary>答案</summary><ol class="qs wide"><li>都是 36 J，一样多</li><li>6 J</li><li>储存 6 J，\(v=\sqrt{80}\approx8.94\) m/s</li><li>Bob 看来 100 J；站台上看速度 20 m/s，400 J（动能取决于参考系）</li></ol></details>
+</div>
+<div class="level lv4">
+  <div class="lv-head">
+    <span class="lv-chip">挑战</span><span class="lv-name">挑战</span>
+    <span class="lv-count">2 题</span>
+    <label class="done"><input type="checkbox" id="done-b-energy2-3" data-key="b-energy2-3"> 完成</label>
+  </div>
+  
+  <ol class="qs wide"><li>A launcher spring is compressed twice as far. What happens to the launch speed (no losses)?</li><li>Show that \(KE=\dfrac{p^{2}}{2m}\), starting from \(KE=\frac12mv^{2}\) and \(p=mv\).</li></ol>
+  <details class="ans"><summary>答案</summary><ol class="qs wide"><li>能量 \(\propto x^{2}\) 变 4 倍，\(v\propto x\) 变 2 倍</li><li>\(v=\frac pm\)，代入：\(\frac12m\cdot\frac{p^{2}}{m^{2}}=\frac{p^{2}}{2m}\)</li></ol></details>
+</div>
+</section>
+<section class="topic" id="b-work">
+  <header class="topic-head">
+    <p class="unit">Module 3 · Energy</p>
+    <h3>功与功-能定理 <span class="en">Work & the Work-Energy Theorem</span></h3>
+    <div class="meta"><span class="tag hot">必练计算</span><span class="cnt">22 题</span><a class="to-drill" href="#drills">随机练习 →</a></div>
+  </header>
+  <div class="explain"><p class="key-label">讲解 Explanation</p><p>功 \(W=Fs\cos\theta\)：只有沿位移方向的那部分力做功。力和位移垂直时不做功，例如提着书水平走路，对书不做功。功-能定理：合力做的功 = 动能的变化，\(W=\Delta KE\)。摩擦力 \(f=\mu N\) 做负功，把动能变成热。用斜面推上去时力变小了，但距离变长，总功仍然是 \(mgh\)。</p><p class="ex"><b>例</b>用 20 N 的力沿与水平成 60° 的方向拉箱子走 5 m：\(W=20\times5\times\cos60^\circ=50\) J</p></div>
+  <div class="key"><p class="key-label">要点 Key ideas</p><ul><li>\(W=Fs\cos\theta\)（单位 J = N·m）</li><li>\(W_{net}=\Delta KE=\frac12mv^{2}-\frac12mu^{2}\)</li><li>摩擦力 \(f=\mu N\)，水平面上 \(N=mg\)</li><li>斜面：沿斜面的力 \(mg\sin\theta\)，长度 \(\frac{h}{\sin\theta}\)，功 \(=mgh\)</li><li>平均力 \(F=\frac{\Delta KE}{\Delta x}\)：停下的距离越长，力越小（气囊、缓冲区）</li></ul></div>
+  
+<div class="level lv1">
+  <div class="lv-head">
+    <span class="lv-chip">L1</span><span class="lv-name">基础</span>
+    <span class="lv-count">8 题</span>
+    <label class="done"><input type="checkbox" id="done-b-work-0" data-key="b-work-0"> 完成</label>
+  </div>
+  <p class="instr">Calculate. Use g = 9.8 N/kg.</p>
+  <ol class="qs wide"><li>A 30 N force moves a box 4 m in the direction of the force.</li><li>A 50 N force at 60° to the motion moves a sled 10 m.</li><li>You carry a 10 kg box 5 m horizontally at constant height. How much work does your upward force do on the box?</li><li>Lifting a 3 kg book 2 m.</li><li>A 100 N force at 30° to the motion acts over 8 m.</li><li>A 15 N friction force acts on a sliding block over 6 m. Find the work done by friction.</li><li>μ = 0.3 for a 20 kg crate on a level floor. Find the friction force.</li><li>Find the force needed to push a 50 kg crate at constant speed if μ = 0.4.</li></ol>
+  <details class="ans"><summary>答案</summary><ol class="qs wide"><li>120 J</li><li>250 J</li><li>0 J（力和位移垂直）</li><li>58.8 J</li><li>≈ 692.8 J</li><li>−90 J</li><li>58.8 N</li><li>196 N</li></ol></details>
+</div>
+<div class="level lv2">
+  <div class="lv-head">
+    <span class="lv-chip">L2</span><span class="lv-name">熟练</span>
+    <span class="lv-count">8 题</span>
+    <label class="done"><input type="checkbox" id="done-b-work-1" data-key="b-work-1"> 完成</label>
+  </div>
+  <p class="instr">Use the work-energy theorem.</p>
+  <ol class="qs wide"><li>100 J of work is done on a 2 kg object at rest. Find its final speed.</li><li>Find the work needed to speed a 3 kg cart up from 4 m/s to 8 m/s.</li><li>A 1500 kg car at 20 m/s brakes to a stop in 40 m. Find the average braking force.</li><li>A 0.4 kg ball falls 5 m from rest. Find its speed using energy.</li><li>A 2 kg box slides at 6 m/s on a floor with μ = 0.25. How far does it slide?</li><li>A 40 kg crate starts at rest. You push it 12 m with 200 N against 120 N of friction. Find its final speed.</li><li>A 25 kg box is pushed 1.2 m up (vertically) along a frictionless 30° ramp. Find the force, ramp length and work.</li><li>A 1000 kg car at 15 m/s stops in 0.5 m (crumple zone) or in 0.1 m (rigid). Compare the average forces.</li></ol>
+  <details class="ans"><summary>答案</summary><ol class="qs wide"><li>10 m/s</li><li>72 J</li><li>KE 300 000 J，力 7500 N</li><li>\(\sqrt{2\times9.8\times5}\approx9.90\) m/s</li><li>36 J ÷ 4.9 N ≈ 7.35 m</li><li>净功 960 J，\(v\approx6.93\) m/s</li><li>122.5 N，2.4 m，294 J（等于 \(mgh\)）</li><li>KE 112 500 J：225 000 N 和 1 125 000 N，缓冲区让力小 5 倍</li></ol></details>
+</div>
+<div class="level lv3">
+  <div class="lv-head">
+    <span class="lv-chip">L3</span><span class="lv-name">提高</span>
+    <span class="lv-count">4 题</span>
+    <label class="done"><input type="checkbox" id="done-b-work-2" data-key="b-work-2"> 完成</label>
+  </div>
+  
+  <ol class="qs wide"><li>A 60 kg skier starts at rest at the top of a 20 m high slope and reaches 18 m/s at the bottom. How much energy was lost to friction?</li><li>A spring (k = 400 N/m, compressed 0.03 m) launches a 0.05 kg marble across 0.5 m of carpet with 0.2 N friction. Find its speed after the carpet.</li><li>A 2 kg box starts at rest and is pulled 10 m by a 30 N rope at 37° above the horizontal, against 10 N of friction. Find its final speed.</li><li>Show that pushing an object up a frictionless ramp of angle θ to height h takes the same work as lifting it straight up.</li></ol>
+  <details class="ans"><summary>答案</summary><ol class="qs wide"><li>11 760 − 9720 = 2040 J</li><li>0.18 − 0.1 = 0.08 J，\(v\approx1.79\) m/s</li><li>净功 ≈ 139.6 J，\(v\approx11.8\) m/s</li><li>\(W=mg\sin\theta\times\frac{h}{\sin\theta}=mgh\)</li></ol></details>
+</div>
+<div class="level lv4">
+  <div class="lv-head">
+    <span class="lv-chip">挑战</span><span class="lv-name">挑战</span>
+    <span class="lv-count">2 题</span>
+    <label class="done"><input type="checkbox" id="done-b-work-3" data-key="b-work-3"> 完成</label>
+  </div>
+  
+  <ol class="qs wide"><li>A 10 g bullet at 400 m/s stops in a wooden block after 8 cm. Find the average force.</li><li>Carrying a heavy bag horizontally does no work on the bag, so why do you get tired?</li></ol>
+  <details class="ans"><summary>答案</summary><ol class="qs wide"><li>KE 800 J ÷ 0.08 m = 10 000 N</li><li>肌肉要不断收缩、微调，在身体内部做功并产生热；对书包的机械功是 0</li></ol></details>
+</div>
+</section>
+<section class="topic" id="b-conserve">
+  <header class="topic-head">
+    <p class="unit">Module 3 · Energy</p>
+    <h3>机械能守恒 <span class="en">Conservation of Mechanical Energy</span></h3>
+    <div class="meta"><span class="tag hot">必练计算</span><span class="cnt">18 题</span><a class="to-drill" href="#drills">随机练习 →</a></div>
+  </header>
+  <div class="explain"><p class="key-label">讲解 Explanation</p><p>没有摩擦时，动能 + 势能 = 常数：重力势能减少多少，动能就增加多少。解题时选两个位置，写“开始的总能量 = 结束的总能量”。质量常常可以约掉，所以速度和质量无关。有摩擦时写成：开始的能量 = 结束的能量 + 摩擦损失。</p><p class="ex"><b>例</b>从 5 m 高处由静止滑下的无摩擦滑梯：\(mgh=\frac12mv^{2}\)，\(v=\sqrt{2gh}=\sqrt{2\times9.8\times5}\approx9.90\) m/s</p></div>
+  <div class="key"><p class="key-label">要点 Key ideas</p><ul><li>\(KE_1+GPE_1=KE_2+GPE_2\ (+\ \text{losses})\)</li><li>从静止下落 \(h\)：\(v=\sqrt{2gh}\)；以 \(v\) 上升：\(h=\frac{v^{2}}{2g}\)</li><li>弹簧发射：\(\frac12kx^{2}=\frac12mv^{2}\) 或 \(=mgh\)</li><li>能量方法不管路径和角度，只看起点和终点</li></ul></div>
+  
+<div class="level lv1">
+  <div class="lv-head">
+    <span class="lv-chip">L1</span><span class="lv-name">基础</span>
+    <span class="lv-count">6 题</span>
+    <label class="done"><input type="checkbox" id="done-b-conserve-0" data-key="b-conserve-0"> 完成</label>
+  </div>
+  <p class="instr">Ignore friction. Use g = 9.8 N/kg.</p>
+  <ol class="qs wide"><li>A ball is dropped from 20 m. Find its speed at the ground.</li><li>A ball is thrown straight up at 14 m/s. Find its maximum height.</li><li>A roller coaster starts at rest 45 m up. Find its speed at the bottom.</li><li>The same coaster: find its speed at a height of 25 m.</li><li>A pendulum bob is released 0.2 m above its lowest point. Find its speed at the bottom.</li><li>Does the mass of the object change the answers above?</li></ol>
+  <details class="ans"><summary>答案</summary><ol class="qs wide"><li>≈ 19.8 m/s</li><li>10 m</li><li>≈ 29.7 m/s</li><li>≈ 19.8 m/s</li><li>≈ 1.98 m/s</li><li>不会，\(m\) 两边约掉</li></ol></details>
+</div>
+<div class="level lv2">
+  <div class="lv-head">
+    <span class="lv-chip">L2</span><span class="lv-name">熟练</span>
+    <span class="lv-count">6 题</span>
+    <label class="done"><input type="checkbox" id="done-b-conserve-1" data-key="b-conserve-1"> 完成</label>
+  </div>
+  <p class="instr">Ignore friction. Use g = 9.8 N/kg.</p>
+  <ol class="qs wide"><li>A skateboarder at 6 m/s rolls up a ramp. How high does she get?</li><li>A ball is thrown down at 5 m/s from 10 m. Find its impact speed.</li><li>A marble rolls off a 1 m table at 2 m/s. Find its speed when it hits the floor.</li><li>A spring (k = 500 N/m) compressed 0.1 m launches a 0.1 kg ball straight up. Find the maximum height.</li><li>A coaster at 30 m is moving at 5 m/s. Find its speed at 10 m.</li><li>A pendulum moves at 3 m/s at the bottom. How high does it rise?</li></ol>
+  <details class="ans"><summary>答案</summary><ol class="qs wide"><li>≈ 1.84 m</li><li>\(v^{2}=25+196\)，≈ 14.9 m/s</li><li>\(v^{2}=4+19.6\)，≈ 4.86 m/s</li><li>2.5 J，≈ 2.55 m</li><li>\(v^{2}=25+392\)，≈ 20.4 m/s</li><li>≈ 0.459 m</li></ol></details>
+</div>
+<div class="level lv3">
+  <div class="lv-head">
+    <span class="lv-chip">L3</span><span class="lv-name">提高</span>
+    <span class="lv-count">4 题</span>
+    <label class="done"><input type="checkbox" id="done-b-conserve-2" data-key="b-conserve-2"> 完成</label>
+  </div>
+  <p class="instr">Energy with losses.</p>
+  <ol class="qs wide"><li>A 40 kg sled starts at rest at the top of a 15 m hill and reaches 14 m/s at the bottom. The slope is 50 m long. Find the energy lost and the average friction force.</li><li>Can a coaster that starts at rest at 30 m get over a 32 m hill (no friction)? Explain.</li><li>A 0.02 kg marble is released 1.5 m up a marble run and loses 30% of its energy to friction. Find its speed at the bottom.</li><li>A ball is launched at 8 m/s at 40° from the ground. Find its speed at a height of 2 m.</li></ol>
+  <details class="ans"><summary>答案</summary><ol class="qs wide"><li>损失 1960 J，平均摩擦力 39.2 N</li><li>不能：需要的势能比它拥有的总能量多</li><li>0.2058 J，≈ 4.54 m/s</li><li>\(v^{2}=64-39.2\)，≈ 4.98 m/s（与角度无关）</li></ol></details>
+</div>
+<div class="level lv4">
+  <div class="lv-head">
+    <span class="lv-chip">挑战</span><span class="lv-name">挑战</span>
+    <span class="lv-count">2 题</span>
+    <label class="done"><input type="checkbox" id="done-b-conserve-3" data-key="b-conserve-3"> 完成</label>
+  </div>
+  
+  <ol class="qs wide"><li>A ball dropped from 2 m bounces to 1.5 m. What percentage of energy is lost per bounce? How high is the 3rd bounce if this continues?</li><li>To launch a marble twice as high with the same spring, how must the compression change?</li></ol>
+  <details class="ans"><summary>答案</summary><ol class="qs wide"><li>25%；\(2\times0.75^{3}\approx0.84\) m</li><li>\(h\propto x^{2}\)，压缩量 ×\(\sqrt2\approx1.41\)</li></ol></details>
+</div>
+</section>
 <section class="topic" id="b-binary">
   <header class="topic-head">
     <p class="unit">课外补充 · Rainy Day</p>
@@ -1394,6 +2130,17 @@ function surdExpr(R, C, s) {    // R + C√s
   if (R === 0) return surd(C, s);
   const abs = Math.abs(C);
   return `${R} ${C > 0 ? '+' : '-'} ${abs === 1 ? '' : abs}\\sqrt{${s}}`;
+}
+function polyMul(p, q) { const r = new Array(p.length + q.length - 1).fill(0); p.forEach((a, i) => q.forEach((b, j) => { r[i + j] += a * b; })); return r; }
+function polyTex(c) {           // coefficients, highest power first
+  const n = c.length - 1; let s = '';
+  c.forEach((k, i) => {
+    if (k === 0) return; const p = n - i, abs = Math.abs(k);
+    const v = p === 0 ? '' : p === 1 ? 'x' : `x^{${p}}`;
+    const num = abs === 1 && p > 0 ? '' : String(abs);
+    s += (k < 0 ? '-' : (s ? '+' : '')) + num + v;
+  });
+  return s || '0';
 }
 const VARS = ['x', 'a', 'm', 'y', 'p', 'n'];
 
@@ -1557,6 +2304,68 @@ const DRILLS = {
       return { q: M(`(${a}${sg > 0 ? '+' : '-'}${b === 1 ? '' : b}\\sqrt{${s}})^{2}`), a: M(surdExpr(a * a + b * b * s, sg * 2 * a * b, s)) };
     }
   },
+  polyExp: {
+    title: '多项式展开', en: 'Expand two brackets', instr: 'Expand and simplify.',
+    gen() {
+      const t = ri(1, 3);
+      const lin = () => [ri(1, 4) * pick([1, 1, -1]), ri(-7, 7) || 1];
+      if (t < 3) {
+        const [a, b] = lin(), [c, d] = lin();
+        return { q: M(`(${polyTex([a, b])})(${polyTex([c, d])})`), a: M(polyTex(polyMul([a, b], [c, d]))) };
+      }
+      const [a, b] = lin(), q = [ri(1, 3) * pick([1, -1]), ri(-5, 5), ri(-6, 6) || 2];
+      return { q: M(`(${polyTex([a, b])})(${polyTex(q)})`), a: M(polyTex(polyMul([a, b], q))) };
+    }
+  },
+  synDiv: {
+    title: '综合除法', en: 'Synthetic division', instr: 'Divide. Give the quotient and remainder.',
+    gen() {
+      const a = pick([-4, -3, -2, -1, 1, 2, 3, 4]);
+      const q = Math.random() < 0.5 ? [ri(1, 3), ri(-5, 5), ri(-6, 6)] : [ri(1, 2), ri(-4, 4), ri(-5, 5), ri(-6, 6)];
+      const r = Math.random() < 0.4 ? 0 : ri(-9, 9);
+      const P = polyMul([1, -a], q); P[P.length - 1] += r;
+      const div = a > 0 ? `x-${a}` : `x+${-a}`;
+      return { q: M(`(${polyTex(P)})\\div(${div})`), a: `商 ${M(polyTex(q))}，余数 ${r}` };
+    }
+  },
+  linEq: {
+    title: '一次方程', en: 'Linear equations', instr: 'Solve.',
+    gen() {
+      const x0 = ri(-8, 10), a = ri(2, 6), b = ri(-5, 5);
+      let c = ri(1, 5); while (c === a) c = ri(1, 5);
+      const d = a * (x0 + b) - c * x0;
+      const left = b === 0 ? `${a}x` : `${a}(x${b > 0 ? '+' : ''}${b})`;
+      const right = polyTex([c, d]);
+      return { q: M(`${left}=${right}`), a: M(`x=${x0}`) };
+    }
+  },
+  ineq: {
+    title: '一次不等式', en: 'Linear inequalities', instr: 'Solve.',
+    gen() {
+      const ops = ['<', '>', '\\le', '\\ge'], flip = { '<': '>', '>': '<', '\\le': '\\ge', '\\ge': '\\le' };
+      const op = pick(ops), x0 = ri(-6, 8);
+      let a = ri(-5, 5), c = ri(-4, 4);
+      while (a === 0 || a === c) { a = ri(-5, 5); c = ri(-4, 4); }
+      const b = ri(-9, 9), k = a - c, d = k * x0 + b;     // ax + b ? cx + d  <=>  kx ? d - b
+      const L = polyTex([a, b]), R = c === 0 ? String(d) : polyTex([c, d]);
+      const res = k > 0 ? op : flip[op];
+      const show = s => s.replace('<', '\\lt ').replace('>', '\\gt ');
+      return { q: M(`${L}${show(op)}${R}`), a: M(`x${show(res)}${x0}`) + (k < 0 ? '（除以负数，变号）' : '') };
+    }
+  },
+  energy: {
+    title: '能量计算', en: 'Energy calculations', instr: 'Use g = 9.8 N/kg. Round to 2 d.p.',
+    gen() {
+      const f = x => fmtNum(Number(x.toFixed(2))), t = ri(1, 6);
+      if (t === 1) { const m = pick([0.5, 1, 2, 4, 5, 10, 60, 1000]), v = ri(2, 30); return { q: `KE of a ${m} kg object at ${v} m/s.`, a: `${f(0.5 * m * v * v)} J` }; }
+      if (t === 2) { const m = pick([0.2, 0.5, 2, 5, 40, 60]), h = ri(1, 30); return { q: `GPE gained when ${m} kg is raised ${h} m.`, a: `${f(m * 9.8 * h)} J` }; }
+      if (t === 3) { const h = ri(1, 50); return { q: `An object falls ${h} m from rest (no air resistance). Find its speed.`, a: `${f(Math.sqrt(2 * 9.8 * h))} m/s` }; }
+      if (t === 4) { const k = pick([100, 200, 250, 400, 500, 800]), x = pick([0.02, 0.05, 0.1, 0.15, 0.2]); return { q: `A spring (k = ${k} N/m) is compressed ${x} m. Find the energy stored.`, a: `${f(0.5 * k * x * x)} J` }; }
+      if (t === 5) { const F = ri(10, 100), s = ri(2, 20), th = pick([0, 30, 45, 60]); return { q: `A ${F} N force at ${th}° to the motion acts over ${s} m. Find the work done.`, a: `${f(F * s * Math.cos(th * Math.PI / 180))} J` }; }
+      const inp = ri(2, 40) * 50, eff = pick([20, 25, 40, 60, 75, 80, 90]);
+      return { q: `A machine takes in ${inp} J and is ${eff}% efficient. Find the useful output and the energy wasted.`, a: `有用 ${f(inp * eff / 100)} J，浪费 ${f(inp * (100 - eff) / 100)} J` };
+    }
+  },
   degrad: {
     title: '角度与弧度', en: 'Degrees ↔ radians', instr: 'Convert.',
     gen() {
@@ -1652,14 +2461,14 @@ if (typeof module !== 'undefined') module.exports = DRILLS;
   });
 
   // countdown
-  const days = Math.ceil((new Date(2026, 9, 21) - new Date()) / 86400000);
+  const days = Math.ceil((new Date(2026, 11, 11) - new Date()) / 86400000);
   const cd = document.getElementById('countdown');
-  if (days > 0) cd.textContent = `距离测验还有 ${days} 天。`;
+  if (days > 0) cd.textContent = `距离测评还有 ${days} 天。`;
 
   // drills
   const typeset = el => { if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([el]).catch(() => {}); };
   const grid = document.getElementById('drill-grid');
-  const ORDER = ['laws', 'frac', 'sci', 'expeq', 'surdS', 'surdA', 'surdM', 'surdR', 'surdX', 'surdSq', 'degrad', 'unit', 'quad', 'polar', 'suvat', 'base'];
+  const ORDER = ['polyExp', 'synDiv', 'linEq', 'ineq', 'laws', 'frac', 'sci', 'expeq', 'surdS', 'surdA', 'surdM', 'surdR', 'surdX', 'surdSq', 'degrad', 'unit', 'quad', 'polar', 'suvat', 'energy', 'base'];
   ORDER.forEach(k => {
     const d = DRILLS[k];
     const card = document.createElement('div');
