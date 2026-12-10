@@ -122,6 +122,24 @@ h1 { font: 700 clamp(30px, 6vw, 46px)/1.08 var(--display); margin: 0 0 10px; tex
 
 ol.qs { margin: 10px 0 0; padding: 0; list-style: none; counter-reset: q; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px 18px; }
 ol.qs.wide { grid-template-columns: 1fr; }
+.paper { margin-top: 14px; padding: 18px 20px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; font-size: 14.5px; }
+.paper p { margin: 8px 0; }
+.p-sec { font: 700 15px/1.3 var(--display); margin: 22px 0 8px; padding-bottom: 4px; border-bottom: 2px solid var(--ink); }
+.p-list { margin: 6px 0 10px; padding-left: 1.6em; display: grid; gap: 6px; }
+.p-center { text-align: center; overflow-x: auto; }
+.p-end { text-align: center; font-style: italic; font-weight: 600; margin-top: 16px; }
+.wordbank { padding: 8px 12px; border: 1px solid var(--ink); border-radius: 4px; }
+.note { color: var(--muted); font-size: 13.5px; }
+.r-h { color: var(--accent); font-weight: 600; margin-top: 14px !important; }
+table.mtab { width: 100%; border-collapse: collapse; font-size: 14px; }
+table.mtab th { text-align: left; padding: 7px 10px; background: var(--accent-soft); border: 1px solid var(--line); font-weight: 600; }
+table.mtab td { padding: 8px 10px; border: 1px solid var(--line); vertical-align: top; }
+table.mtab.head thead, table.mtab.steps thead { display: none; }
+table.mtab.head td:first-child { font-weight: 600; width: 34%; }
+table.mtab.construct td:last-child { width: 45%; height: 60px; }
+table.mtab.div td { text-align: center; }
+details.mock-ans > .paper { background: color-mix(in srgb, var(--accent-soft) 40%, var(--card)); }
+
 .g-h { font: 700 15px/1.3 var(--display); margin: 18px 0 6px; }
 .g-wrap { overflow-x: auto; }
 table.gloss { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 520px; }
@@ -250,7 +268,7 @@ window.MathJax = {
 
 <nav class="rail" aria-label="知识点导航">
   <div class="wrap">
-    <span class="grp">UNIT 3</span><a href="#u3-glossary">Crit C 词汇表</a><a href="#u3-vocab">多项式词汇</a><a href="#u3-add">多项式加减</a><a href="#u3-expand">展开括号</a><a href="#u3-factor">提公因式</a><a href="#u3-subject">改变主语</a><a href="#u3-lineq">一次方程</a><a href="#u3-ineq">一次不等式</a><a href="#u3-abs">绝对值方程与不等式</a><a href="#u3-longdiv">多项式长除法</a><a href="#u3-synth">综合除法与因式定理</a><a href="#u3-graph">二元一次不等式的图像</a><a href="#u3-critc">Criterion C 题型专练</a><a href="#u3-mixed">单元综合（Criterion C 模拟）</a>
+    <span class="grp">UNIT 3</span><a href="#u3-glossary">Crit C 词汇表</a><a href="#u3-vocab">多项式词汇</a><a href="#u3-add">多项式加减</a><a href="#u3-expand">展开括号</a><a href="#u3-factor">提公因式</a><a href="#u3-subject">改变主语</a><a href="#u3-lineq">一次方程</a><a href="#u3-ineq">一次不等式</a><a href="#u3-abs">绝对值方程与不等式</a><a href="#u3-longdiv">多项式长除法</a><a href="#u3-synth">综合除法与因式定理</a><a href="#u3-graph">二元一次不等式的图像</a><a href="#u3-critc">Criterion C 题型专练</a><a href="#u3-mock">Crit C 模拟卷 2</a><a href="#u3-mixed">单元综合（Criterion C 模拟）</a>
     <span class="grp">EXT MATH</span><a href="#a-numbers">实数分类</a><a href="#a-sci">科学记数法</a><a href="#a-laws">指数运算法则</a><a href="#a-neg">零指数与负指数</a><a href="#a-frac">分数指数</a><a href="#a-expeq">指数方程</a><a href="#a-surds">根式运算</a><a href="#a-mixed">综合测验模拟</a><a href="#a-stats1">集中趋势与离散程度</a><a href="#a-stats2">标准差与异常值</a><a href="#a-stats3">散点图与回归</a>
     <span class="grp">SURDS+</span><a href="#c-simplify">化简与合并根式（含字母）</a><a href="#c-mono">单项分母有理化（含字母）</a><a href="#c-conj">共轭有理化</a><a href="#c-forms">平方展开与指定形式</a><a href="#c-geom">几何中的根式</a>
     <span class="grp">MfE</span><a href="#b-trig">三角函数</a><a href="#b-func">函数：一次与二次</a><a href="#b-vec">坐标与向量</a><a href="#b-suvat1">一维运动 SUVAT</a><a href="#b-suvat2">二维运动与抛体</a><a href="#b-energy1">能量形式、转化与效率</a><a href="#b-energy2">动能与势能</a><a href="#b-work">功与功-能定理</a><a href="#b-conserve">机械能守恒</a><a href="#b-binary">二进制与十六进制</a>
@@ -920,6 +938,143 @@ window.MathJax = {
   <ol class="qs wide"><li>A club's income is \(4x^{3}-12x^{2}+x-3\) dollars (\(x\gt3\)), equal to (number of members) × (fee per member). Find two expressions for these quantities.</li><li>A rectangle has area \(2x^{3}+3x^{2}-8x-12\). Find expressions for its length and width, then factorise fully.</li><li>Hana says “\(-7xy^{4}+3x^{3}+4\) is a 4th-degree polynomial because the highest exponent is 4.” EXPLAIN her mistake.</li></ol>
   <details class="ans"><summary>答案与过程</summary><ol class="qs wide"><li><span class="work"><span>分组：\((4x^{3}-12x^{2})+(x-3)\)</span><span>前两项提 \(4x^{2}\)：\(4x^{2}(x-3)\)；后两项：\(1(x-3)\)</span><span>提公因式 \((x-3)\)：\((x-3)(4x^{2}+1)\) → 人数 \(x-3\)（\(x\gt3\) 时为正），每人费用 \(4x^{2}+1\)</span><span>验证 \(x=4\)：\(x-3=1\)，\(4(16)+1=65\)；原式 \(4(64)-12(16)+4-3=65\)，相等</span></span><span class="final"><b>答案</b> 分组：\(4x^{2}(x-3)+1(x-3)=(x-3)(4x^{2}+1)\)。验证 \(x=4\)：\(1\times65=65\)，\(256-192+4-3=65\) ✓</span></li><li><span class="work"><span>分组：\((2x^{3}+3x^{2})+(-8x-12)=x^{2}(2x+3)-4(2x+3)\)</span><span>提公因式：\((2x+3)(x^{2}-4)\) → 长 \(2x+3\)，宽 \(x^{2}-4\)</span><span>\(x^{2}-4\) 是平方差：\((x-2)(x+2)\)</span><span>验证 \(x=3\)：\((2x+3)(x^{2}-4)=9\times5=45\)；原式 \(54+27-24-12=45\)，相等</span></span><span class="final"><b>答案</b> \(x^{2}(2x+3)-4(2x+3)=(2x+3)(x^{2}-4)=(2x+3)(x-2)(x+2)\)。验证 \(x=3\)：\(9\times5=45\)，\(54+27-24-12=45\) ✓</span></li><li><span class="work"><span>她只看了单个指数 4，但 \(-7xy^{4}=-7x^{1}y^{4}\) 含两个变量</span><span>各项次数：\(-7xy^{4}\)：\(1+4=5\)；\(3x^{3}\)：3；\(4\)：0</span><span>最高是 5，所以不是 4 次</span></span><span class="final"><b>答案</b> 多变量项的次数要把指数相加：\(xy^{4}\) 是 \(1+4=5\) 次，所以多项式是 5 次</span></li></ol></details>
 </div>
+</section>
+<section class="topic" id="u3-mock">
+  <header class="topic-head">
+    <p class="unit">Unit 3 · Trending Equations</p>
+    <h3>Criterion C 模拟卷（第 2 套） <span class="en">Unit 3 Criterion C Mock Formative</span></h3>
+    <div class="meta"><span class="tag hot">仿 Formative 原卷</span><span class="cnt">7 大题</span></div>
+  </header>
+  <div class="explain"><p class="key-label">说明</p><p>结构和学校的 Unit 3 Criterion C Formative 一样：三部分、7 道题。限时 40 分钟，不用计算器，在本子上作答（第 4 题用方格纸）。做完再展开最下面的“评分标准（答案与过程）”对照。</p>
+  <p class="ex"><b>评分看</b>① 数学语言是否准确 ② 表示方式是否恰当、能否在不同表示之间转换 ③ 推理步骤是否完整连贯 ④ 整体是否有条理（Criterion C 1–8 级）</p></div>
+
+  <div class="paper">
+  <div class="g-wrap"><table class="mtab head"><thead><tr><th></th><th></th></tr></thead><tbody><tr><td>Grade and criterion</td><td>G9EXT Criterion C Formative（模拟卷第 2 套）</td></tr><tr><td>Unit and description</td><td>Unit 3: Trending Equations (Linear Equations and Inequalities)</td></tr><tr><td>Statement of inquiry</td><td>SOI: Relationships can be modelled using equivalent representations.</td></tr><tr><td>Other information</td><td>Time: 40 minutes. Calculator not allowed.</td></tr></tbody></table></div>
+
+  <h4 class="p-sec">SECTION 1: Mathematical Language</h4>
+  <p><b>Q1: WRITE DOWN</b> the most appropriate mathematical term from the word bank below to complete each sentence. Each term may be used at most once.</p>
+  <p class="wordbank"><b>Word Bank:</b> coefficient | degree | dividend | factor | inequality | like terms | quotient | root | standard form</p>
+  <ol class="p-list" type="a">
+    <li>Writing a polynomial with its terms in descending order of exponent is called writing it in ______________.</li>
+    <li>In polynomial division, the polynomial being divided is called the ______________.</li>
+    <li>If \(P(a)=0\), then \((x-a)\) is a ______________ of \(P(x)\).</li>
+    <li>Terms such as \(5a^{2}b\) and \(-a^{2}b\), which have identical variable parts, are called ______________.</li>
+    <li>The ______________ of the term \(-6x^{3}y^{2}\) is found by adding the exponents of all its variables.</li>
+  </ol>
+
+  <p><b>Q2: CONSTRUCT</b> an algebraic example in the right-hand column that satisfies all of the given conditions in each row.</p>
+  <div class="g-wrap"><table class="mtab construct"><thead><tr><th>Conditions</th><th>Constructed example</th></tr></thead><tbody><tr><td>a) A 5th-degree multivariable binomial with a leading coefficient of \(\frac34\) and a constant term of \(-1\).</td><td></td></tr><tr><td>b) An identity that demonstrates a perfect square.</td><td></td></tr><tr><td>c) A linear inequality in two variables whose boundary line is dashed, passes through \((0,-2)\) and has gradient 3.</td><td></td></tr><tr><td>d) A cubic polynomial that has \((x+1)\) as a factor and a constant term of 6.</td><td></td></tr></tbody></table></div>
+
+  <p><b>Q3:</b> Consider the algebraic expression below.</p>
+  <p class="p-center">\(\dfrac{8x^{4}-6x^{2}+10}{2}-4x^{4}+5x^{2}y^{3}-3x^{2}\)</p>
+  <p>A student made four statements about the expression. Each statement contains a mathematical error. <b>IDENTIFY</b> what is incorrect in each statement and <b>WRITE DOWN</b> a corrected statement using accurate mathematical language.</p>
+  <ol class="p-list" type="a">
+    <li><i>“This expression is a 4th-degree polynomial because the highest power of \(x\) is 4.”</i></li>
+    <li><i>“The constant term of the expression is 10.”</i></li>
+    <li><i>“When simplified, the expression has 4 terms.”</i></li>
+    <li><i>“The leading coefficient of the simplified expression is 8.”</i></li>
+  </ol>
+  <p class="p-end">End of Section 1</p>
+
+  <h4 class="p-sec">SECTION 2: Mathematical Representations</h4>
+  <p><b>Q4:</b> A shaded triangular region is bounded by three straight lines that meet at the vertices \(A(0,-2)\), \(B(6,-2)\) and \(C(2,4)\).</p>
+  <ul class="p-list"><li>The boundary line \(AB\) is <b>solid</b>.</li><li>The boundary line \(BC\) is <b>solid</b>.</li><li>The boundary line \(AC\) is <b>dashed</b>.</li></ul>
+  <p>(a) <b>DRAW</b> this bounded region on the axes below. Use a ruler for straight lines and shade the interior of the triangle.</p>
+  <svg class="graph" viewBox="0 0 226 204" width="226" height="204" role="img" aria-label="coordinate graph"><line x1="14" y1="190" x2="14" y2="14" style="stroke:var(--line);stroke-width:1"/><line x1="36" y1="190" x2="36" y2="14" style="stroke:var(--line);stroke-width:1"/><line x1="58" y1="190" x2="58" y2="14" style="stroke:var(--line);stroke-width:1"/><line x1="80" y1="190" x2="80" y2="14" style="stroke:var(--line);stroke-width:1"/><line x1="102" y1="190" x2="102" y2="14" style="stroke:var(--line);stroke-width:1"/><line x1="124" y1="190" x2="124" y2="14" style="stroke:var(--line);stroke-width:1"/><line x1="146" y1="190" x2="146" y2="14" style="stroke:var(--line);stroke-width:1"/><line x1="168" y1="190" x2="168" y2="14" style="stroke:var(--line);stroke-width:1"/><line x1="190" y1="190" x2="190" y2="14" style="stroke:var(--line);stroke-width:1"/><line x1="212" y1="190" x2="212" y2="14" style="stroke:var(--line);stroke-width:1"/><line x1="14" y1="190" x2="212" y2="190" style="stroke:var(--line);stroke-width:1"/><line x1="14" y1="168" x2="212" y2="168" style="stroke:var(--line);stroke-width:1"/><line x1="14" y1="146" x2="212" y2="146" style="stroke:var(--line);stroke-width:1"/><line x1="14" y1="124" x2="212" y2="124" style="stroke:var(--line);stroke-width:1"/><line x1="14" y1="102" x2="212" y2="102" style="stroke:var(--line);stroke-width:1"/><line x1="14" y1="80" x2="212" y2="80" style="stroke:var(--line);stroke-width:1"/><line x1="14" y1="58" x2="212" y2="58" style="stroke:var(--line);stroke-width:1"/><line x1="14" y1="36" x2="212" y2="36" style="stroke:var(--line);stroke-width:1"/><line x1="14" y1="14" x2="212" y2="14" style="stroke:var(--line);stroke-width:1"/><line x1="14" y1="124" x2="212" y2="124" style="stroke:var(--muted);stroke-width:1.4"/><line x1="58" y1="190" x2="58" y2="14" style="stroke:var(--muted);stroke-width:1.4"/><text x="14" y="135" text-anchor="middle" style="fill:var(--muted);font:9px var(--mono)">-2</text><text x="102" y="135" text-anchor="middle" style="fill:var(--muted);font:9px var(--mono)">2</text><text x="146" y="135" text-anchor="middle" style="fill:var(--muted);font:9px var(--mono)">4</text><text x="190" y="135" text-anchor="middle" style="fill:var(--muted);font:9px var(--mono)">6</text><text x="54" y="171" text-anchor="end" style="fill:var(--muted);font:9px var(--mono)">-2</text><text x="54" y="83" text-anchor="end" style="fill:var(--muted);font:9px var(--mono)">2</text><text x="54" y="39" text-anchor="end" style="fill:var(--muted);font:9px var(--mono)">4</text><polygon points="14.0,190.0 212.0,190.0 212.0,14.0 14.0,14.0" style="fill:var(--accent);fill-opacity:.22;stroke:none"/></svg>
+  <p>(b) <b>WRITE DOWN</b> the system of three linear inequalities that defines this exact shaded region. Show all working used to find the equations of the boundary lines.</p>
+
+  <p><b>Q5:</b> Consider the polynomial division \((3x^{3}-4x^{2}+5x-2)\div(x-2)\).</p>
+  <p>(a) <b>SHOW all working</b> to find the quotient and remainder using <b>both</b> polynomial long division and synthetic division.</p>
+  <p>(b) <b>LABEL</b> both of your representations (using arrows, circles or brief labels) to clearly show: the dividend and how the divisor is represented in each method; where the quotient and the remainder appear in each method; one subtraction step in polynomial long division and its corresponding addition step in synthetic division.</p>
+  <p>(c) <b>STATE</b> the final result using the division algorithm form \(P(x)=D(x)\cdot Q(x)+R\).</p>
+  <p class="p-end">End of Section 2</p>
+
+  <h4 class="p-sec">SECTION 3: Lines of Reasoning and Organisation</h4>
+  <p><b>Q6:</b> The six algebraic steps below show how to make \(x\) the subject of the formula below, but <b>the steps are out of order</b>.</p>
+  <p class="p-center">\(L=\sqrt{\dfrac{a^{2}x-b}{x}}\)</p>
+  <div class="g-wrap"><table class="mtab steps"><thead><tr><th></th><th></th></tr></thead><tbody><tr><td>Step A: \(x(L^{2}-a^{2})=-b\)</td><td>Step B: \(L^{2}=\dfrac{a^{2}x-b}{x}\)</td></tr><tr><td>Step C: \(x=\dfrac{b}{a^{2}-L^{2}}\)</td><td>Step D: \(L^{2}x=a^{2}x-b\)</td></tr><tr><td>Step E: \(x=\dfrac{-b}{L^{2}-a^{2}}\)</td><td>Step F: \(L^{2}x-a^{2}x=-b\)</td></tr></tbody></table></div>
+  <p>In a T-chart, organise the complete derivation in a logical vertical sequence on the left-hand side. On the right-hand side, <b>STATE</b> clearly what algebraic operation is performed in each step.</p>
+
+  <p><b>Q7:</b> A school is designing a rectangular garden. Its area (in m²) is modelled by the polynomial \(2x^{3}+3x^{2}-18x-27\) (where \(x\gt3\)), where the area is the product of the <b>length</b> and the <b>width</b> of the garden.</p>
+  <p>Ming says that it is impossible to determine separate algebraic expressions for the length and the width from this expanded polynomial alone. <b>SHOW</b> and <b>EXPLAIN</b> how these two expressions can be found <i>(Hint: factorise by grouping)</i>. Organise your response logically and make sure to use clear lines of reasoning. <b>STATE</b> both expressions clearly and <b>VERIFY</b> your result.</p>
+  <p class="p-end">&lt;END OF FORMATIVE&gt;</p>
+  </div>
+
+  <details class="ans mock-ans"><summary>评分标准（答案与过程）Mark Scheme</summary>
+  <div class="paper">
+  <h4 class="p-sec">SECTION 1: Mathematical Language — Solutions</h4>
+  <p><b>Q1 (Vocabulary Fill-in-the-Blank):</b></p>
+  <div class="g-wrap"><table class="mtab"><thead><tr><th>Item</th><th>Correct term</th><th>Reason 理由</th></tr></thead><tbody><tr><td>a)</td><td>standard form</td><td>按指数从大到小排列就是标准形式</td></tr><tr><td>b)</td><td>dividend</td><td>被除的那个多项式叫被除式（dividend）</td></tr><tr><td>c)</td><td>factor</td><td>因式定理：\(P(a)=0\Leftrightarrow(x-a)\) 是因式</td></tr><tr><td>d)</td><td>like terms</td><td>字母部分都是 \(a^{2}b\)，所以是同类项</td></tr><tr><td>e)</td><td>degree</td><td>多变量项的次数 = 所有变量指数之和：\(3+2=5\)</td></tr></tbody></table></div>
+  <p class="note">没用到的词：coefficient、inequality、quotient、root（词库故意多给，考辨别）。</p>
+
+  <p><b>Q2 (Constructed Examples — accept any valid equivalent):</b></p>
+  <div class="g-wrap"><table class="mtab"><thead><tr><th>Item</th><th>Sample correct example</th><th>Marking criteria</th></tr></thead><tbody><tr><td>a)</td><td>\(\frac34x^{3}y^{2}-1\)</td><td>恰好 2 项；至少 2 个变量；最高次项次数 \(3+2=5\)；首项系数 \(\frac34\)；常数项 \(-1\)</td></tr><tr><td>b)</td><td>\((x+4)^{2}=x^{2}+8x+16\)<br>(or e.g. \((a-b)^{2}=a^{2}-2ab+b^{2}\))</td><td>必须是等式（=），且对所有变量的值都成立；一边是完全平方</td></tr><tr><td>c)</td><td>\(y\gt3x-2\) (or \(y\lt3x-2\))</td><td>边界线 \(y=3x-2\)：斜率 3，过 \((0,-2)\)；必须用严格不等号 \(\gt\) 或 \(\lt\)，边界才是虚线（写 \(\ge\)、\(\le\) 不得分）</td></tr><tr><td>d)</td><td>\((x+1)(x^{2}+x+6)=x^{3}+2x^{2}+7x+6\)</td><td>次数是 3；\(P(-1)=-1+2-7+6=0\)，所以 \((x+1)\) 是因式；常数项 \(1\times6=6\)</td></tr></tbody></table></div>
+
+  <p><b>Q3 (Error Analysis):</b></p>
+  <p>First simplify the expression:</p>
+  <p class="p-center">\(E(x,y)=\dfrac{8x^{4}-6x^{2}+10}{2}-4x^{4}+5x^{2}y^{3}-3x^{2}=4x^{4}-3x^{2}+5-4x^{4}+5x^{2}y^{3}-3x^{2}=5x^{2}y^{3}-6x^{2}+5\)</p>
+  <div class="g-wrap"><table class="mtab"><thead><tr><th>Part</th><th>Error identified</th><th>Corrected statement</th></tr></thead><tbody><tr><td>(a)</td><td>学生没有先化简：\(\frac{8x^{4}}{2}-4x^{4}=0\)，\(x^{4}\) 项全部抵消。另外，多变量项的次数要把所有变量的指数相加，不能只看 \(x\) 的指数。</td><td>This expression is a 5th-degree polynomial because, after the \(x^{4}\) terms cancel, the highest-degree term is \(5x^{2}y^{3}\), which has degree \(2+3=5\).</td></tr><tr><td>(b)</td><td>学生忘了把分子里的常数 10 也除以分母 2。</td><td>The constant term of the expression is 5 (since \(10\div2=5\)).</td></tr><tr><td>(c)</td><td>学生没有合并同类项：\(-3x^{2}\) 与 \(-3x^{2}\) 合并成 \(-6x^{2}\)；\(4x^{4}\) 与 \(-4x^{4}\) 抵消为 0。</td><td>When simplified, the expression has 3 terms (it is a trinomial): \(5x^{2}y^{3}-6x^{2}+5\).</td></tr><tr><td>(d)</td><td>首项系数要在化简、按次数降幂排列之后再看；8 所在的项已经被约分并抵消。</td><td>In standard form the leading term is \(5x^{2}y^{3}\), so the leading coefficient is 5.</td></tr></tbody></table></div>
+
+  <h4 class="p-sec">SECTION 2: Mathematical Representations — Solutions</h4>
+  <p><b>Q4 (Linear Inequalities &amp; Bounded Region):</b></p>
+  <p><b>(a) Drawn region:</b> Solid lines through \(AB\) and \(BC\); dashed line through \(AC\); interior of triangle \(ABC\) shaded; vertices and boundary lines clearly labelled.</p>
+  <svg class="graph" viewBox="0 0 226 204" width="226" height="204" role="img" aria-label="coordinate graph"><line x1="14" y1="190" x2="14" y2="14" style="stroke:var(--line);stroke-width:1"/><line x1="36" y1="190" x2="36" y2="14" style="stroke:var(--line);stroke-width:1"/><line x1="58" y1="190" x2="58" y2="14" style="stroke:var(--line);stroke-width:1"/><line x1="80" y1="190" x2="80" y2="14" style="stroke:var(--line);stroke-width:1"/><line x1="102" y1="190" x2="102" y2="14" style="stroke:var(--line);stroke-width:1"/><line x1="124" y1="190" x2="124" y2="14" style="stroke:var(--line);stroke-width:1"/><line x1="146" y1="190" x2="146" y2="14" style="stroke:var(--line);stroke-width:1"/><line x1="168" y1="190" x2="168" y2="14" style="stroke:var(--line);stroke-width:1"/><line x1="190" y1="190" x2="190" y2="14" style="stroke:var(--line);stroke-width:1"/><line x1="212" y1="190" x2="212" y2="14" style="stroke:var(--line);stroke-width:1"/><line x1="14" y1="190" x2="212" y2="190" style="stroke:var(--line);stroke-width:1"/><line x1="14" y1="168" x2="212" y2="168" style="stroke:var(--line);stroke-width:1"/><line x1="14" y1="146" x2="212" y2="146" style="stroke:var(--line);stroke-width:1"/><line x1="14" y1="124" x2="212" y2="124" style="stroke:var(--line);stroke-width:1"/><line x1="14" y1="102" x2="212" y2="102" style="stroke:var(--line);stroke-width:1"/><line x1="14" y1="80" x2="212" y2="80" style="stroke:var(--line);stroke-width:1"/><line x1="14" y1="58" x2="212" y2="58" style="stroke:var(--line);stroke-width:1"/><line x1="14" y1="36" x2="212" y2="36" style="stroke:var(--line);stroke-width:1"/><line x1="14" y1="14" x2="212" y2="14" style="stroke:var(--line);stroke-width:1"/><line x1="14" y1="124" x2="212" y2="124" style="stroke:var(--muted);stroke-width:1.4"/><line x1="58" y1="190" x2="58" y2="14" style="stroke:var(--muted);stroke-width:1.4"/><text x="14" y="135" text-anchor="middle" style="fill:var(--muted);font:9px var(--mono)">-2</text><text x="102" y="135" text-anchor="middle" style="fill:var(--muted);font:9px var(--mono)">2</text><text x="146" y="135" text-anchor="middle" style="fill:var(--muted);font:9px var(--mono)">4</text><text x="190" y="135" text-anchor="middle" style="fill:var(--muted);font:9px var(--mono)">6</text><text x="54" y="171" text-anchor="end" style="fill:var(--muted);font:9px var(--mono)">-2</text><text x="54" y="83" text-anchor="end" style="fill:var(--muted);font:9px var(--mono)">2</text><text x="54" y="39" text-anchor="end" style="fill:var(--muted);font:9px var(--mono)">4</text><polygon points="102.0,36.0 58.0,168.0 190.0,168.0" style="fill:var(--accent);fill-opacity:.22;stroke:none"/><line x1="14.0" y1="168.0" x2="212.0" y2="168.0" style="stroke:var(--accent);stroke-width:2.2;"/><line x1="50.7" y1="190.0" x2="109.3" y2="14.0" style="stroke:var(--amber);stroke-width:2.2;stroke-dasharray:6 4;"/><line x1="87.3" y1="14.0" x2="204.7" y2="190.0" style="stroke:var(--accent);stroke-width:2.2;"/><circle cx="58" cy="168" r="3" style="fill:var(--ink)"/><text x="63" y="163" style="fill:var(--ink);font:600 10px var(--body)">A</text><circle cx="190" cy="168" r="3" style="fill:var(--ink)"/><text x="195" y="163" style="fill:var(--ink);font:600 10px var(--body)">B</text><circle cx="102" cy="36" r="3" style="fill:var(--ink)"/><text x="107" y="31" style="fill:var(--ink);font:600 10px var(--body)">C</text></svg>
+  <p><b>(b) Equations of boundary lines &amp; system of inequalities:</b></p>
+  <ul class="p-list">
+    <li><b>Line AB</b> through \(A(0,-2)\) and \(B(6,-2)\): horizontal line \(y=-2\). The interior lies above \(y=-2\) and the boundary is solid, so \(y\ge-2\).</li>
+    <li><b>Line AC</b> through \(A(0,-2)\) and \(C(2,4)\): gradient \(m=\dfrac{4-(-2)}{2-0}=\dfrac{6}{2}=3\); the y-intercept is \(-2\), so \(y=3x-2\). Testing interior point \((2,0)\): \(0\lt3(2)-2=4\) (true). The boundary is dashed, so \(y\lt3x-2\) (or \(3x-y\gt2\)).</li>
+    <li><b>Line BC</b> through \(B(6,-2)\) and \(C(2,4)\): gradient \(m=\dfrac{4-(-2)}{2-6}=\dfrac{6}{-4}=-\dfrac32\). Using \(C(2,4)\): \(y-4=-\dfrac32(x-2)\), which gives \(y=-\dfrac32x+7\). Testing interior point \((2,0)\): \(0\le-\dfrac32(2)+7=4\) (true). The boundary is solid, so \(y\le-\dfrac32x+7\) (or \(3x+2y\le14\)).</li>
+  </ul>
+  <p><b>Final system:</b> \(y\ge-2\), \(\ y\lt3x-2\), and \(\ y\le-\dfrac32x+7\).</p>
+
+  <p><b>Q5 (Polynomial Long Division &amp; Synthetic Division):</b></p>
+  <div class="g-wrap"><table class="mtab div"><thead><tr><th>Polynomial Long Division</th><th>Synthetic Division</th></tr></thead><tbody><tr><td>\(\begin{array}{r|rrrr}
+ &amp; 3x^{2} &amp; +2x &amp; +9 &amp; \\ \hline
+x-2 &amp; 3x^{3} &amp; -4x^{2} &amp; +5x &amp; -2\\
+ &amp; -(3x^{3} &amp; -6x^{2}) &amp; &amp; \\ \hline
+ &amp; &amp; 2x^{2} &amp; +5x &amp; \\
+ &amp; &amp; -(2x^{2} &amp; -4x) &amp; \\ \hline
+ &amp; &amp; &amp; 9x &amp; -2\\
+ &amp; &amp; &amp; -(9x &amp; -18)\\ \hline
+ &amp; &amp; &amp; &amp; 16
+\end{array}\)</td><td>\(\begin{array}{r|rrrr}
+2 &amp; 3 &amp; -4 &amp; 5 &amp; -2\\
+ &amp; &amp; 6 &amp; 4 &amp; 18\\ \hline
+ &amp; 3 &amp; 2 &amp; 9 &amp; \boxed{16}
+\end{array}\)</td></tr></tbody></table></div>
+  <ul class="p-list">
+    <li><b>Dividend</b> \(P(x)=3x^{3}-4x^{2}+5x-2\): written inside the division bracket in long division; only its coefficients \(3,\ -4,\ 5,\ -2\) are written in synthetic division.</li>
+    <li><b>Divisor</b> \(D(x)=x-2\): written on the left in long division; represented by its root \(x=2\) (from \(x-2=0\)) in the top-left corner of synthetic division.</li>
+    <li><b>Quotient</b> \(Q(x)=3x^{2}+2x+9\): the top line of the long division; the first three numbers \(3,\ 2,\ 9\) of the bottom row in synthetic division (one degree lower than the dividend).</li>
+    <li><b>Remainder</b> \(R=16\): the last value left after subtracting in long division; the last (boxed) number of the bottom row in synthetic division.</li>
+    <li><b>Subtraction step ↔ addition step:</b> in long division \((-4x^{2})-(-6x^{2})=2x^{2}\); this corresponds to the addition \(-4+6=2\) in the second column of synthetic division.</li>
+  </ul>
+  <p><b>(c) Division Algorithm Form:</b> \(3x^{3}-4x^{2}+5x-2=(x-2)(3x^{2}+2x+9)+16\)</p>
+  <p class="note">Check：\((x-2)(3x^{2}+2x+9)=3x^{3}-4x^{2}+5x-18\)，加 16 得 \(3x^{3}-4x^{2}+5x-2\) ✓；余数定理 \(P(2)=24-16+10-2=16\) ✓</p>
+
+  <h4 class="p-sec">SECTION 3: Lines of Reasoning and Organisation — Solutions</h4>
+  <p><b>Q6 (Rearranging Formulae — Correct Sequence: Start → Step B → Step D → Step F → Step A → Step E → Step C):</b></p>
+  <div class="g-wrap"><table class="mtab"><thead><tr><th>Algebra</th><th>Operation performed</th></tr></thead><tbody><tr><td>\(L=\sqrt{\dfrac{a^{2}x-b}{x}}\)</td><td>Given formula.</td></tr><tr><td>\(L^{2}=\dfrac{a^{2}x-b}{x}\)</td><td>(Step B) Square both sides of the equation to eliminate the square root.</td></tr><tr><td>\(L^{2}x=a^{2}x-b\)</td><td>(Step D) Multiply both sides by \(x\) to clear the denominator.</td></tr><tr><td>\(L^{2}x-a^{2}x=-b\)</td><td>(Step F) Subtract \(a^{2}x\) from both sides to collect all terms containing \(x\) on the left-hand side.</td></tr><tr><td>\(x(L^{2}-a^{2})=-b\)</td><td>(Step A) Factorise \(x\) out as the common factor on the left-hand side.</td></tr><tr><td>\(x=\dfrac{-b}{L^{2}-a^{2}}\)</td><td>(Step E) Divide both sides by \((L^{2}-a^{2})\) to isolate \(x\) (assuming \(L^{2}\neq a^{2}\)).</td></tr><tr><td>\(x=\dfrac{b}{a^{2}-L^{2}}\)</td><td>(Step C) Multiply the numerator and denominator by \(-1\) to simplify.</td></tr></tbody></table></div>
+
+  <p><b>Q7 (School Garden — Factorising by Grouping):</b></p>
+  <p class="r-h">Response to Ming's Claim:</p>
+  <p>Ming is incorrect. Although the area is given as an expanded 4-term polynomial, it can be rewritten as a product of two algebraic factors using factorising by grouping. Since Area = Length × Width, these two factors give algebraic expressions for the two dimensions.</p>
+  <p class="r-h">Step-by-Step Working (Factorising by Grouping):</p>
+  <ol class="p-list">
+    <li>Start with the area polynomial: \(A(x)=2x^{3}+3x^{2}-18x-27\).</li>
+    <li>Group the terms into two pairs: \((2x^{3}+3x^{2})+(-18x-27)\).</li>
+    <li>Factor out the highest common factor (HCF) from each pair — \(x^{2}\) from the first pair and \(-9\) from the second pair (ensuring the remaining binomials match): \(x^{2}(2x+3)-9(2x+3)\).</li>
+    <li>Factor out the common binomial factor \((2x+3)\): \((2x+3)(x^{2}-9)\).</li>
+  </ol>
+  <p class="r-h">Stated Expressions &amp; Domain Check:</p>
+  <p>The two algebraic expressions are \((2x+3)\) and \((x^{2}-9)\). Because multiplication is commutative, one expression represents the length and the other represents the width of the garden (in metres). Note: since \(x\gt3\), both \(2x+3\gt9\gt0\) and \(x^{2}-9\gt0\), so both expressions are positive and valid in context.</p>
+  <p class="note">延伸：\(x^{2}-9=(x-3)(x+3)\) 是平方差，所以 \((2x^{2}+9x+9)\) 和 \((x-3)\) 也是一组可接受的答案；只要两个因式相乘等于原多项式、且在 \(x\gt3\) 时都为正即可。</p>
+  <p class="r-h">Verification (Expanding Back):</p>
+  <p>\((2x+3)(x^{2}-9)=2x(x^{2})+2x(-9)+3(x^{2})+3(-9)=2x^{3}-18x+3x^{2}-27=2x^{3}+3x^{2}-18x-27\) (matches the original area polynomial — verified)</p>
+  <p>(Optional numerical check using \(x=4\): \((2(4)+3)(4^{2}-9)=11\times7=77\); \(\ 2(4^{3})+3(4^{2})-18(4)-27=128+48-72-27=77\) — verified)</p>
+  <p class="p-end">&lt;END OF SOLUTIONS&gt;</p>
+  </div>
+  </details>
 </section>
 <section class="topic" id="u3-mixed">
   <header class="topic-head">
